@@ -11,6 +11,7 @@ import {
   SkipBack,
   SkipForward,
   Speaker,
+  Volume2,
 } from "lucide-react";
 import {
   formatRemaining,
@@ -43,13 +44,18 @@ export function NowPlaying({
   variant: "mobile" | "ipad";
 }) {
   const {
+    caps,
+    playlists,
+    activePlaylist,
     playback,
     session,
     glowColor,
     activeDeviceDisplayName,
+    deviceSupportsVolume,
     isActiveController,
     busy,
     setNpExpanded,
+    setStartingPlaylistId,
     setMoodSheetMode,
     setActiveSheet,
     openWhyFor,
@@ -57,8 +63,11 @@ export function NowPlaying({
     handleNext,
     handlePrev,
     handleSeek,
+    handleVolumeChange,
     handleSendCommand,
     handleChangeMood,
+    handleLoadDemo,
+    handleConnectSpotify,
   } = ctrl;
 
   const [cmdText, setCmdText] = useState("");
@@ -101,118 +110,175 @@ export function NowPlaying({
     const chips = activeMood && !topMoods.includes(activeMood)
       ? [activeMood, "Nostalgic", "Celebration"]
       : topMoods;
+    const startPlaylist = activePlaylist || playlists[0] || null;
+    const volumeVal = playback?.volume_percent ?? 85;
 
     return (
       <div
-        className="h-full w-full grid grid-cols-[1fr_360px] grid-rows-[1fr_auto] gap-[28px] px-[34px] pt-[34px] pb-[28px] overflow-hidden"
+        className="h-full w-full grid grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_360px] grid-rows-[1fr_auto] gap-[20px] xl:gap-[28px] px-[26px] xl:px-[34px] pt-[24px] xl:pt-[34px] pb-[20px] xl:pb-[28px] overflow-hidden"
         style={{
           background: `radial-gradient(90% 70% at 25% 0%, ${glowColor} 0%, var(--color-app) 70%)`,
         }}
       >
-        {/* Left: Art, Title, Scrubber, Transport */}
-        <div className="flex flex-col justify-center gap-[22px] min-w-0 pt-[12px]">
-          <motion.div
-            drag="x"
-            dragConstraints={{ left: 0, right: 0 }}
-            dragElastic={0.45}
-            onDragEnd={(_, info) => {
-              if (info.offset.x < -100 || info.velocity.x < -500) handleNext();
-              else if (info.offset.x > 100 || info.velocity.x > 500) handlePrev();
-            }}
-            className="w-[340px] xl:w-[380px] h-[340px] xl:h-[380px] rounded-[20px] overflow-hidden cursor-grab active:cursor-grabbing"
-            style={{ boxShadow: "0 30px 60px rgb(0 0 0 / 0.45)" }}
-          >
-            <AlbumArt
-              src={track?.album_art_url}
-              alt={track?.name || "Mehfil"}
-              seed={track?.id || "ipad-np"}
-              className="w-full h-full rounded-[20px]"
-            />
-          </motion.div>
-
-          <div className="max-w-[380px] flex items-center justify-between gap-3">
-            <div className="min-w-0 flex-1">
-              <h2 className="font-display text-[44px] leading-none text-ink truncate">
-                {track ? track.name : "Ready for tonight"}
-              </h2>
-              <p className="text-[18px] text-ink-3 truncate mt-[6px]">
-                {track
-                  ? track.artists.join(", ")
-                  : isActiveController
-                  ? "Pick a playlist to start"
-                  : `Playing on ${activeDeviceDisplayName}`}
-              </p>
-            </div>
-            {track && (
-              <motion.button
-                whileTap={{ scale: 0.96 }}
-                onClick={() => openWhyFor({ track })}
-                aria-label="Why this song"
-                className="w-[44px] h-[44px] rounded-full bg-white/10 flex items-center justify-center text-ink shrink-0"
-              >
-                <MoreHorizontal className="w-5 h-5" />
-              </motion.button>
-            )}
-          </div>
-
-          <div className="max-w-[380px] flex flex-col gap-[6px]">
-            <div
-              onClick={onScrubClick}
-              className="h-[24px] flex items-center cursor-pointer"
+        {/* Left: Art, Title, Scrubber, Transport, Volume */}
+        <div className="flex flex-col min-w-0 min-h-0 scroll-y pr-1">
+          <div className="my-auto flex flex-col gap-[18px] xl:gap-[22px] py-[8px]">
+            <motion.div
+              drag="x"
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.45}
+              onDragEnd={(_, info) => {
+                if (info.offset.x < -100 || info.velocity.x < -500) handleNext();
+                else if (info.offset.x > 100 || info.velocity.x > 500) handlePrev();
+              }}
+              className="w-[min(340px,36dvh)] xl:w-[min(380px,40dvh)] h-[min(340px,36dvh)] xl:h-[min(380px,40dvh)] rounded-[20px] overflow-hidden cursor-grab active:cursor-grabbing shrink-0"
+              style={{ boxShadow: "0 30px 60px rgb(0 0 0 / 0.45)" }}
             >
-              <div className="w-full h-[6px] rounded-full bg-white/[0.18] relative overflow-hidden">
-                <div
-                  className="absolute left-0 top-0 bottom-0 bg-ink rounded-full"
-                  style={{ width: `${pct}%` }}
-                />
+              <AlbumArt
+                src={track?.album_art_url}
+                alt={track?.name || "Mehfil"}
+                seed={track?.id || "ipad-np"}
+                className="w-full h-full rounded-[20px]"
+              />
+            </motion.div>
+
+            <div className="max-w-[380px] flex items-center justify-between gap-3">
+              <div className="min-w-0 flex-1">
+                <h2 className="font-display text-[34px] xl:text-[44px] leading-tight text-ink truncate">
+                  {track ? track.name : "Ready for tonight"}
+                </h2>
+                <p className="text-[16px] xl:text-[18px] text-ink-3 truncate mt-[4px]">
+                  {track
+                    ? track.artists.join(", ")
+                    : isActiveController
+                    ? "Pick a playlist to start"
+                    : `Playing on ${activeDeviceDisplayName}`}
+                </p>
+              </div>
+              {track && (
+                <motion.button
+                  whileTap={{ scale: 0.96 }}
+                  onClick={() => openWhyFor({ track })}
+                  aria-label="Why this song"
+                  className="w-[44px] h-[44px] rounded-full bg-white/10 hover:bg-white/15 flex items-center justify-center text-ink shrink-0"
+                >
+                  <MoreHorizontal className="w-5 h-5" />
+                </motion.button>
+              )}
+            </div>
+
+            {!track && (
+              <div className="flex flex-wrap items-center gap-[10px]">
+                {startPlaylist && (
+                  <motion.button
+                    whileTap={{ scale: 0.96 }}
+                    onClick={() => {
+                      setStartingPlaylistId(startPlaylist.id);
+                      setMoodSheetMode("start");
+                      setActiveSheet("mood");
+                    }}
+                    className="min-h-[44px] px-[18px] rounded-full bg-accent text-on-accent text-[14px] font-bold"
+                  >
+                    Start {startPlaylist.name}
+                  </motion.button>
+                )}
+                {!caps?.spotify_connected && caps?.spotify_configured && (
+                  <motion.button
+                    whileTap={{ scale: 0.96 }}
+                    onClick={handleConnectSpotify}
+                    className="min-h-[44px] px-[16px] rounded-full bg-control hover:bg-white/10 text-ink text-[14px] font-semibold"
+                  >
+                    Connect Spotify
+                  </motion.button>
+                )}
+                <motion.button
+                  whileTap={{ scale: 0.96 }}
+                  disabled={busy}
+                  onClick={handleLoadDemo}
+                  className="min-h-[44px] px-[16px] rounded-full bg-control hover:bg-white/10 text-ink text-[14px] font-semibold disabled:opacity-50"
+                >
+                  Try Demo
+                </motion.button>
+              </div>
+            )}
+
+            <div className="max-w-[380px] flex flex-col gap-[6px]">
+              <div
+                onClick={onScrubClick}
+                className="h-[24px] flex items-center cursor-pointer"
+              >
+                <div className="w-full h-[6px] rounded-full bg-white/[0.18] relative overflow-hidden">
+                  <div
+                    className="absolute left-0 top-0 bottom-0 bg-ink rounded-full"
+                    style={{ width: `${pct}%` }}
+                  />
+                </div>
+              </div>
+              <div className="flex justify-between text-[13px] text-muted font-sans tabular-nums">
+                <span>{formatTime(progressMs)}</span>
+                <span>{formatRemaining(progressMs, durationMs)}</span>
               </div>
             </div>
-            <div className="flex justify-between text-[13px] text-muted font-sans tabular-nums">
-              <span>{formatTime(progressMs)}</span>
-              <span>{formatRemaining(progressMs, durationMs)}</span>
-            </div>
-          </div>
 
-          <div className="flex items-center gap-[44px] pl-[40px]">
-            <motion.button
-              whileTap={{ scale: 0.96 }}
-              onClick={handlePrev}
-              aria-label="Previous"
-              className="w-[48px] h-[48px] flex items-center justify-center text-ink"
-            >
-              <SkipBack className="w-[34px] h-[34px] fill-current" />
-            </motion.button>
-            <motion.button
-              whileTap={{ scale: 0.96 }}
-              onClick={handlePlayToggle}
-              aria-label={playback?.is_playing ? "Pause" : "Play"}
-              className="w-[60px] h-[60px] flex items-center justify-center text-ink"
-            >
-              {playback?.is_playing ? (
-                <Pause className="w-[50px] h-[50px] fill-current" />
-              ) : (
-                <Play className="w-[50px] h-[50px] ml-[4px] fill-current" />
-              )}
-            </motion.button>
-            <motion.button
-              whileTap={{ scale: 0.96 }}
-              onClick={handleNext}
-              aria-label="Next"
-              className="w-[48px] h-[48px] flex items-center justify-center text-ink"
-            >
-              <SkipForward className="w-[34px] h-[34px] fill-current" />
-            </motion.button>
+            <div className="max-w-[380px] flex items-center gap-[36px] xl:gap-[44px] pl-[28px] xl:pl-[40px]">
+              <motion.button
+                whileTap={{ scale: 0.96 }}
+                onClick={handlePrev}
+                aria-label="Previous"
+                className="w-[48px] h-[48px] flex items-center justify-center text-ink"
+              >
+                <SkipBack className="w-[34px] h-[34px] fill-current" />
+              </motion.button>
+              <motion.button
+                whileTap={{ scale: 0.96 }}
+                onClick={handlePlayToggle}
+                aria-label={playback?.is_playing ? "Pause" : "Play"}
+                className="w-[60px] h-[60px] flex items-center justify-center text-ink"
+              >
+                {playback?.is_playing ? (
+                  <Pause className="w-[50px] h-[50px] fill-current" />
+                ) : (
+                  <Play className="w-[50px] h-[50px] ml-[4px] fill-current" />
+                )}
+              </motion.button>
+              <motion.button
+                whileTap={{ scale: 0.96 }}
+                onClick={handleNext}
+                aria-label="Next"
+                className="w-[48px] h-[48px] flex items-center justify-center text-ink"
+              >
+                <SkipForward className="w-[34px] h-[34px] fill-current" />
+              </motion.button>
+            </div>
+
+            {deviceSupportsVolume && (
+              <div className="max-w-[380px] flex items-center gap-[10px] text-ink-3">
+                <Volume2 className="w-[18px] h-[18px] shrink-0" />
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  value={volumeVal}
+                  onChange={(e) => handleVolumeChange(Number(e.target.value))}
+                  aria-label="Volume"
+                  className="flex-1 accent-[var(--color-accent)] cursor-pointer h-[6px]"
+                />
+                <span className="text-[12px] text-muted tabular-nums w-[34px] text-right">
+                  {volumeVal}%
+                </span>
+              </div>
+            )}
           </div>
         </div>
 
-        {/* Right: Persistent 360px Up Next panel */}
+        {/* Right: Persistent Up Next panel */}
         <div className="bg-[rgba(18,14,21,0.6)] rounded-[24px] p-[20px] min-h-0 flex flex-col">
           <UpNextPanel ctrl={ctrl} compact />
         </div>
 
         {/* Bottom Host Strip */}
-        <div className="col-span-2 grid grid-cols-[auto_1fr_auto] gap-[14px] items-center">
-          <div className="flex items-center gap-[8px]">
+        <div className="col-span-2 flex flex-wrap xl:grid xl:grid-cols-[auto_1fr_auto] gap-[10px] xl:gap-[14px] items-center">
+          <div className="flex items-center gap-[8px] flex-wrap">
             {chips.map((m) => {
               const active = session?.mood_preset === m;
               const shortLabel = MOOD_LIST.find((x) => x.id === m)?.label || m;
@@ -248,7 +314,7 @@ export function NowPlaying({
               e.preventDefault();
               submitCommand();
             }}
-            className="h-[48px] rounded-[24px] bg-field border border-white/10 flex items-center gap-[10px] pl-[18px] pr-[6px]"
+            className="flex-1 min-w-[240px] h-[48px] rounded-[24px] bg-field border border-white/10 flex items-center gap-[10px] pl-[18px] pr-[6px]"
           >
             <span className="w-[9px] h-[9px] rounded-full bg-accent shrink-0" />
             <input
@@ -272,7 +338,7 @@ export function NowPlaying({
           <motion.button
             whileTap={{ scale: 0.96 }}
             onClick={() => setActiveSheet("speaker")}
-            className="h-[48px] px-[16px] rounded-[24px] bg-white/10 flex items-center gap-[8px] text-[14px] font-semibold text-ink shrink-0"
+            className="ml-auto h-[48px] px-[16px] rounded-[24px] bg-white/10 flex items-center gap-[8px] text-[14px] font-semibold text-ink shrink-0"
           >
             <Speaker className="w-[18px] h-[18px]" strokeWidth={2} />
             <span className="max-w-[140px] truncate">{activeDeviceDisplayName}</span>

@@ -294,7 +294,10 @@ export function useMehfil() {
         // Check one-device takeover when another Spotify device is playing
         if (pb.is_playing && pb.device_id && devRes?.devices) {
           const activeDev = devRes.devices.find((d) => d.id === pb.device_id);
-          const isLocalBrowser = Boolean(browserDeviceId && pb.device_id === browserDeviceId);
+          const isLocalBrowser = Boolean(
+            (browserDeviceId && pb.device_id === browserDeviceId) ||
+              (!isMobileOrTablet && activeDev?.name.includes("Mehfil Console"))
+          );
           const isThisMobile = Boolean(
             activeDev &&
               ((formFactor === "ios_phone" && activeDev.type.toLowerCase() === "smartphone") ||
@@ -314,7 +317,7 @@ export function useMehfil() {
     } catch (e) {
       pushErrorToast(e instanceof Error ? e.message : "Unable to reach Mehfil server");
     }
-  }, [browserDeviceId, fetchTracksForPlaylist, formFactor, pushErrorToast, refreshDevices]);
+  }, [browserDeviceId, fetchTracksForPlaylist, formFactor, isMobileOrTablet, pushErrorToast, refreshDevices]);
 
   useEffect(() => {
     const id = setTimeout(() => {
@@ -662,7 +665,11 @@ export function useMehfil() {
     if (playlistSource === "demo" || playback?.is_simulated) return true;
     if (!caps?.spotify_connected) return true;
     const latest = await refreshDevices();
-    const hasDev = Boolean(browserDeviceId || (latest?.devices && latest.devices.length > 0) || preferredDeviceId);
+    const list = latest?.devices || [];
+    const hasDev = Boolean(
+      browserDeviceId ||
+        list.length > 0
+    );
     if (!hasDev) {
       pendingWakeActionRef.current = pendingAction;
       setSpeakerWakeMode(true);
@@ -736,6 +743,13 @@ export function useMehfil() {
     webPlayerRef.current?.seek?.(positionMs).catch(() => {});
     await api.seek(positionMs);
     await refreshAll();
+  };
+
+  const handleVolumeChange = async (volumePercent: number) => {
+    const v = Math.max(0, Math.min(100, Math.round(volumePercent)));
+    setPlayback((p) => (p ? { ...p, volume_percent: v } : p));
+    webPlayerRef.current?.setVolume?.(v / 100).catch(() => {});
+    await api.setVolume(v);
   };
 
   const handleStartWithMood = async (playlistId: number, moodPreset: string) => {
@@ -1108,6 +1122,7 @@ export function useMehfil() {
     handlePrev,
     handlePlayTrack,
     handleSeek,
+    handleVolumeChange,
     handleStartWithMood,
     handleChangeMood,
     handleSendCommand,

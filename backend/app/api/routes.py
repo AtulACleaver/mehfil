@@ -1,5 +1,6 @@
 """FastAPI routes for AI Party DJ."""
 
+import os
 from datetime import datetime, timezone
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import RedirectResponse
@@ -53,14 +54,49 @@ def _get_or_create_session(db: Session) -> DJSession:
     return session
 
 
+def _is_ephemeral_vercel_host(host: str, prod_url: str) -> bool:
+    return bool(
+        prod_url
+        and host.endswith(".vercel.app")
+        and host != prod_url
+        and len(host.split("-")) >= 3
+    )
+
+
 def _resolve_spotify_redirect_uri(request: Request) -> str:
     configured = settings.effective_spotify_redirect_uri
     if configured:
         return configured
+
     fwd_host = request.headers.get("x-forwarded-host")
     fwd_proto = request.headers.get("x-forwarded-proto", "https")
+    prod_url = os.getenv("VERCEL_PROJECT_PRODUCTION_URL", "").strip()
+
+    # On /login and /capabilities, Origin/Referer tells us the exact alias the user opened
+    # (e.g. mehfil-roan.vercel.app vs mehfil-notionatul.vercel.app), avoiding spotify.com on /callback
+    if not request.url.path.endswith("/callback"):
+        for hdr in ("origin", "referer"):
+            raw = request.headers.get(hdr)
+            if raw and raw.startswith(("https://", "http://")):
+                from urllib.parse import urlparse
+                parsed = urlparse(raw)
+                host = parsed.netloc
+                if (
+                    host
+                    and "localhost" not in host
+                    and "127.0.0.1" not in host
+                    and "spotify.com" not in host
+                ):
+                    if _is_ephemeral_vercel_host(host, prod_url):
+                        return f"https://{prod_url}/api/auth/spotify/callback"
+                    return f"{parsed.scheme}://{host}/api/auth/spotify/callback"
+
     if fwd_host:
+        if _is_ephemeral_vercel_host(fwd_host, prod_url):
+            return f"https://{prod_url}/api/auth/spotify/callback"
         return f"{fwd_proto}://{fwd_host}/api/auth/spotify/callback"
+    if prod_url:
+        return f"https://{prod_url}/api/auth/spotify/callback"
     base = str(request.base_url).rstrip("/")
     return f"{base}/api/auth/spotify/callback"
 

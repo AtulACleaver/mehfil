@@ -176,4 +176,71 @@ def test_vercel_ignores_local_sqlite_and_localhost_urls(monkeypatch):
     assert s.effective_spotify_redirect_uri == ""
 
 
+def test_spotify_redirect_uri_consistent_across_login_and_callback(monkeypatch):
+    from fastapi import Request
+    from app.api import routes as routes_mod
+
+    monkeypatch.setenv("VERCEL", "1")
+    monkeypatch.setenv("VERCEL_PROJECT_PRODUCTION_URL", "mehfil-notionatul.vercel.app")
+    monkeypatch.setattr(routes_mod.settings, "spotify_redirect_uri", "")
+
+    def make_req(path: str, headers: list[tuple[bytes, bytes]]) -> Request:
+        return Request(
+            {
+                "type": "http",
+                "method": "GET",
+                "path": path,
+                "headers": headers,
+                "scheme": "https",
+                "server": ("mehfil-internal.vercel.app", 443),
+            }
+        )
+
+    roan_login = routes_mod._resolve_spotify_redirect_uri(
+        make_req(
+            "/api/auth/spotify/login",
+            [
+                (b"origin", b"https://mehfil-roan.vercel.app"),
+                (b"x-forwarded-host", b"mehfil-6ik7kdz22-notionatul.vercel.app"),
+                (b"x-forwarded-proto", b"https"),
+            ],
+        )
+    )
+    roan_cb = routes_mod._resolve_spotify_redirect_uri(
+        make_req(
+            "/api/auth/spotify/callback",
+            [
+                (b"referer", b"https://accounts.spotify.com/"),
+                (b"x-forwarded-host", b"mehfil-roan.vercel.app"),
+                (b"x-forwarded-proto", b"https"),
+            ],
+        )
+    )
+    assert roan_login == "https://mehfil-roan.vercel.app/api/auth/spotify/callback"
+    assert roan_cb == roan_login
+
+    preview_login = routes_mod._resolve_spotify_redirect_uri(
+        make_req(
+            "/api/auth/spotify/login",
+            [
+                (b"origin", b"https://mehfil-6ik7kdz22-notionatul.vercel.app"),
+                (b"x-forwarded-host", b"mehfil-6ik7kdz22-notionatul.vercel.app"),
+                (b"x-forwarded-proto", b"https"),
+            ],
+        )
+    )
+    preview_cb = routes_mod._resolve_spotify_redirect_uri(
+        make_req(
+            "/api/auth/spotify/callback",
+            [
+                (b"referer", b"https://accounts.spotify.com/"),
+                (b"x-forwarded-host", b"mehfil-6ik7kdz22-notionatul.vercel.app"),
+                (b"x-forwarded-proto", b"https"),
+            ],
+        )
+    )
+    assert preview_login == "https://mehfil-notionatul.vercel.app/api/auth/spotify/callback"
+    assert preview_cb == preview_login
+
+
 

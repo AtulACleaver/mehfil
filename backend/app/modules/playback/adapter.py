@@ -117,7 +117,11 @@ class PlaybackManager:
                     session.preferred_device_name = match.get("name")
                     db.commit()
                 return token, match["id"], None
-            return token, session.preferred_device_id, None
+            # Clear stale preferred_device_id if it no longer exists in active Spotify devices
+            if devices:
+                session.preferred_device_id = None
+                session.preferred_device_name = None
+                db.commit()
 
         active = next((d for d in devices if d.get("is_active")), None) or (devices[0] if devices else None)
         if not active:
@@ -187,6 +191,10 @@ class PlaybackManager:
                         "intro_skip_reason": intro_skip_reason,
                         "detail": "Playing via Spotify",
                     }
+                # Even if Spotify failed with a stale preferred_device_id, clear it for next attempt
+                if "Device not found" in play_err or "No active device" in play_err:
+                    session.preferred_device_id = None
+                    session.preferred_device_name = None
 
                 if with_fade:
                     await spotify_volume(token, base_vol, device_id=device_id)

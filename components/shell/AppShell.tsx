@@ -118,6 +118,47 @@ export function AppShell({ ctrl }: { ctrl: MehfilController }) {
             })}
           </div>
 
+          {activeTab !== "home" && track && (
+            <div className="mt-3 p-[10px] rounded-[14px] bg-control border border-white/[0.06] flex items-center gap-[10px]">
+              <button
+                type="button"
+                onClick={() => setActiveTab("home")}
+                className="min-w-0 flex-1 flex items-center gap-[9px] text-left"
+              >
+                <AlbumArt
+                  src={track.album_art_url}
+                  alt={track.name}
+                  seed={track.id}
+                  className="w-[34px] h-[34px] rounded-[7px]"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="text-[13px] font-semibold text-ink truncate">{track.name}</p>
+                  <p className="text-[11px] text-muted truncate">{track.artists.join(", ")}</p>
+                </div>
+              </button>
+              <button
+                type="button"
+                onClick={handlePlayToggle}
+                aria-label={playback?.is_playing ? "Pause" : "Play"}
+                className="w-[34px] h-[34px] rounded-full bg-white/10 hover:bg-white/15 flex items-center justify-center text-ink shrink-0"
+              >
+                {playback?.is_playing ? (
+                  <Pause className="w-[15px] h-[15px] fill-current" />
+                ) : (
+                  <Play className="w-[15px] h-[15px] ml-[1px] fill-current" />
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next"
+                className="w-[34px] h-[34px] rounded-full hover:bg-white/10 flex items-center justify-center text-ink-2 shrink-0"
+              >
+                <SkipForward className="w-[15px] h-[15px] fill-current" />
+              </button>
+            </div>
+          )}
+
           <button
             onClick={() => setActiveSheet("settings")}
             className="min-h-[44px] px-[12px] py-[10px] rounded-[12px] flex items-center gap-[10px] text-[15px] text-muted hover:text-ink hover:bg-white/[0.04] mt-2"

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "motion/react";
-import { ChevronLeft, Play, Sparkles } from "lucide-react";
+import { ChevronLeft, MoreHorizontal, Play, Sparkles } from "lucide-react";
 import { MehfilController } from "@/app/hooks/useMehfil";
 import { Playlist, Track } from "@/lib/api";
 import { AlbumArt } from "@/components/common/AlbumArt";
@@ -260,6 +260,10 @@ export function TrackRowWithLongPress({
         window.addEventListener("pointercancel", clear, { once: true });
         window.addEventListener("pointermove", clearMove, { once: true });
       }}
+      onContextMenu={(e) => {
+        e.preventDefault();
+        onLongPress();
+      }}
       onClick={onTap}
       className="min-h-[62px] py-[9px] flex items-center gap-[12px] border-b border-line cursor-pointer"
     >
@@ -275,6 +279,18 @@ export function TrackRowWithLongPress({
           {track.artists.join(", ")}
         </p>
       </div>
+      <button
+        type="button"
+        onPointerDown={(e) => e.stopPropagation()}
+        onClick={(e) => {
+          e.stopPropagation();
+          onLongPress();
+        }}
+        aria-label={`More actions for ${track.name}`}
+        className="w-[44px] h-[44px] -mr-2 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-white/10 shrink-0"
+      >
+        <MoreHorizontal className="w-[18px] h-[18px]" />
+      </button>
     </motion.div>
   );
 }

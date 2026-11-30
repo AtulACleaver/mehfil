@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { Drawer } from "vaul";
 import { motion, Reorder, useDragControls, useMotionValue } from "motion/react";
-import { Lock } from "lucide-react";
+import { Lock, MoreHorizontal } from "lucide-react";
 import { MehfilController } from "@/app/hooks/useMehfil";
 import { QueueItem } from "@/lib/api";
 import { AlbumArt } from "@/components/common/AlbumArt";
@@ -201,6 +201,20 @@ function UpNextRow({
             <span className="truncate">{item.track.artists.join(", ")}</span>
           </p>
         </div>
+
+        <button
+          type="button"
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={(e) => {
+            e.stopPropagation();
+            clearLP();
+            ctrl.setActionMenuTrack({ track: item.track, queueItem: item });
+          }}
+          aria-label={`More actions for ${item.track.name}`}
+          className="w-[44px] h-[44px] rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-white/10 shrink-0"
+        >
+          <MoreHorizontal className="w-[18px] h-[18px]" />
+        </button>
 
         {/* Drag handle ONLY for unlocked tracks */}
         {!item.locked ? (

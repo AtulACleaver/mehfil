@@ -18,14 +18,18 @@ export function SpeakerSheet({ ctrl }: { ctrl: MehfilController }) {
   const {
     activeSheet,
     setActiveSheet,
+    caps,
     devices,
     browserDeviceId,
     playback,
     formFactor,
+    isMobileOrTablet,
     speakerWakeMode,
     setSpeakerWakeMode,
+    busy,
     refreshDevices,
     handleSelectDevice,
+    handleLoadDemo,
   } = ctrl;
 
   const open = activeSheet === "speaker";
@@ -77,9 +81,15 @@ export function SpeakerSheet({ ctrl }: { ctrl: MehfilController }) {
 
             {showWakeSpotify ? (
               <div className="bg-control rounded-[20px] p-[18px] flex flex-col gap-[12px]">
-                <p className="text-[16px] font-semibold text-ink">Wake Spotify first</p>
+                <p className="text-[16px] font-semibold text-ink">
+                  {isMobileOrTablet ? "Wake Spotify first" : "No speaker active yet"}
+                </p>
                 <p className="text-[14px] text-muted leading-relaxed">
-                  iOS puts the Spotify app to sleep when it hasn&apos;t been opened recently. Tap below to open Spotify once, then switch back to Mehfil—music will start automatically.
+                  {isMobileOrTablet
+                    ? "Mobile devices put the Spotify app to sleep when it hasn't been opened recently. Tap below to open Spotify once, then switch back to Mehfil—music will start automatically."
+                    : caps?.spotify_connected
+                    ? "Open Spotify on this computer (or tap Refresh once the browser player finishes connecting) to pick a speaker."
+                    : "Connect Spotify in Settings, open Spotify on your computer, or try Demo Mode right now."}
                 </p>
                 <motion.button
                   type="button"
@@ -90,7 +100,20 @@ export function SpeakerSheet({ ctrl }: { ctrl: MehfilController }) {
                   }}
                   className="h-[52px] rounded-full bg-accent text-on-accent font-bold text-[15px]"
                 >
-                  Wake Spotify
+                  {isMobileOrTablet ? "Wake Spotify" : "Open Spotify App"}
+                </motion.button>
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.96 }}
+                  disabled={busy}
+                  onClick={async () => {
+                    setSpeakerWakeMode(false);
+                    setActiveSheet(null);
+                    await handleLoadDemo();
+                  }}
+                  className="h-[46px] rounded-full bg-white/10 hover:bg-white/15 text-ink font-semibold text-[14px] disabled:opacity-50"
+                >
+                  Try Demo Mode instead
                 </motion.button>
               </div>
             ) : (
