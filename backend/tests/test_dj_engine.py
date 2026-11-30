@@ -1,0 +1,163 @@
+from fastapi.testclient import TestClient
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+import pytest
+
+from app.db.database import Base, get_db
+from app.main import app
+
+
+@pytest.fixture()
+def client(tmp_path):
+    db_url = f"sqlite:///{tmp_path}/test_dj.db"
+    engine = create_engine(db_url, connect_args={"check_same_thread": False})
+    TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+    Base.metadata.create_all(bind=engine)
+
+    def override_get_db():
+        db = TestingSessionLocal()
+        try:
+            yield db
+        finally:
+            db.close()
+
+    app.dependency_overrides[get_db] = override_get_db
+    with TestClient(app) as c:
+        yield c
+    app.dependency_overrides.clear()
+
+
+def test_demo_playlist_and_honest_provenance(client):
+    res = client.post("/api/playlists/demo")
+    assert res.status_code == 200
+    pl = res.json()
+    assert pl["track_count"] == 20
+    assert pl["source"] == "demo"
+
+    tracks = client.get(f"/api/playlists/{pl['id']}/tracks").json()
+    assert len(tracks) == 20
+    for tr in tracks:
+        assert tr["analysis"] is not None
+        assert tr["analysis"]["analysis_source"] == "estimated_heuristic"
+        assert tr["analysis"]["bpm"] is None  # Never fabricated
+
+
+def test_mood_command_gradual_dance_floor(client):
+    client.post("/api/playlists/demo")
+    res = client.post(
+        "/api/dj/command",
+        json={"command": "I want people to start getting on the dance floor, but don't go crazy yet"},
+    )
+    assert res.status_code == 200
+    session = res.json()
+    assert session["mood_preset"] == "Dance Floor Warm-up"
+    assert session["energy_direction"] == "ramp_up"
+    assert session["target_energy"] <= 7
+
+    queue = client.get("/api/dj/queue").json()
+    assert len(queue) == 5
+    for item in queue:
+        assert item["reason"]
+        assert item["track"]["analysis"]["energy"] >= 4
+
+
+def test_mood_command_dinner_cooldown(client):
+    client.post("/api/playlists/demo")
+    res = client.post(
+        "/api/dj/command",
+        json={"command": "Slow things down a little. People are having dinner."},
+    )
+    assert res.status_code == 200
+    session = res.json()
+    assert session["mood_preset"] == "Calm & Elegant"
+    assert session["energy_direction"] == "cool_down"
+    assert session["target_energy"] <= 4
+
+
+def test_queue_lock_preserved_across_mood_change(client):
+    client.post("/api/playlists/demo")
+    queue = client.get("/api/dj/queue").json()
+    locked_id = queue[0]["id"]
+    locked_track_id = queue[0]["track_id"]
+
+    lock_res = client.post(f"/api/dj/queue/{locked_id}/lock")
+    assert lock_res.status_code == 200
+    assert lock_res.json()["locked"] is True
+
+    client.patch("/api/dj/mood", json={"mood_preset": "High-Energy Party"})
+    new_queue = client.get("/api/dj/queue").json()
+    assert new_queue[0]["id"] == locked_id
+    assert new_queue[0]["track_id"] == locked_track_id
+    assert new_queue[0]["locked"] is True
+
+
+def test_simulated_playback_flow(client):
+    client.post("/api/playlists/demo")
+    res = client.post("/api/playback/next")
+    assert res.status_code == 200
+    data = res.json()
+    assert data["is_simulated"] is True
+    assert data["adapter"] == "simulated"
+
+    state = client.get("/api/playback/state").json()
+    assert state["is_simulated"] is True
+    assert state["is_playing"] is True
+    assert state["current_track"] is not None
+
+    client.post("/api/playback/pause")
+    paused_state = client.get("/api/playback/state").json()
+    assert paused_state["is_playing"] is False
+
+
+def test_smart_intro_skip_and_mood_transition_planner(client):
+    pl = client.post("/api/playlists/demo").json()
+    tracks = client.get(f"/api/playlists/{pl['id']}/tracks").json()
+
+    # 1. First track of session ("Lag Ja Gale", vocal_entry=18s) -> starts 10s before vocals (8s)
+    lag_ja = next(t for t in tracks if "Lag Ja Gale" in t["name"])
+    client.post(f"/api/playback/play?track_id={lag_ja['id']}")
+    st = client.get("/api/playback/state").json()
+    assert st["is_playing"] is True
+    assert st["start_position_ms"] == 8000
+
+    # Jump to High-Energy Party -> should schedule DJ transition ~15s out, NOT instant cut
+    client.patch("/api/dj/mood", json={"mood_preset": "High-Energy Party"})
+    st2 = client.get("/api/playback/state").json()
+    assert st2["planned_transition_ms"] is not None
+    assert 10000 <= (st2["planned_transition_ms"] - st2["progress_ms"]) <= 20000
+
+    # Queue should ramp briskly toward party energy (first track >= 5, not stuck at 2-3)
+    queue = client.get("/api/dj/queue").json()
+    assert queue[0]["track"]["analysis"]["energy"] >= 5
+
+    # Cancel ("Let Finish") clears planned transition
+    client.post("/api/playback/transition/cancel")
+    st3 = client.get("/api/playback/state").json()
+    assert st3["planned_transition_ms"] is None
+
+    # 2. Subsequent track ("Kajra Re", vocal_entry=24s) -> starts 2s before vocals (22s)
+    kajra = next(t for t in tracks if "Kajra Re" in t["name"])
+    client.post(f"/api/playback/play?track_id={kajra['id']}")
+    st4 = client.get("/api/playback/state").json()
+    assert st4["start_position_ms"] == kajra["analysis"]["vocal_entry_ms"] - 2000
+
+    # 3. Direct unit check: vocal entry < 5s -> stays at 0
+    from app.db.models import DJSession, TrackAnalysis
+    from app.modules.dj_engine.engine import compute_start_position_ms
+    short_intro = TrackAnalysis(vocal_entry_ms=4000)
+    sess = DJSession(skip_long_intros="auto")
+    pos_short, _ = compute_start_position_ms(short_intro, sess, is_first_track=False)
+    assert pos_short == 0
+
+
+def test_health_and_capabilities_mehfil_v1(client):
+    h = client.get("/api/health")
+    assert h.status_code == 200
+    assert h.json() == {"status": "ok", "app": "Mehfil", "version": "1.0.0"}
+
+    caps = client.get("/api/capabilities")
+    assert caps.status_code == 200
+    assert caps.json()["app"] == "Mehfil"
+    assert caps.json()["version"] == "1.0.0"
+
+
