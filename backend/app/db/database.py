@@ -1,12 +1,17 @@
 from sqlalchemy import create_engine, event, inspect, text
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
+from sqlalchemy.pool import NullPool
 
 from app.config import settings
 
 db_url = settings.normalized_database_url
 is_sqlite = db_url.startswith("sqlite")
 connect_args = {"check_same_thread": False, "timeout": 30} if is_sqlite else {}
-engine = create_engine(db_url, connect_args=connect_args, pool_pre_ping=True)
+engine_kwargs: dict = {"connect_args": connect_args, "pool_pre_ping": True}
+if settings.is_vercel and not is_sqlite:
+    engine_kwargs["poolclass"] = NullPool
+
+engine = create_engine(db_url, **engine_kwargs)
 
 if is_sqlite:
     @event.listens_for(engine, "connect")
