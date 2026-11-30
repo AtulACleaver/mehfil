@@ -1,9 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import { Drawer } from "vaul";
 import { motion } from "motion/react";
-import { Check, Copy } from "lucide-react";
 import { MehfilController } from "@/app/hooks/useMehfil";
 import { AuthorFooter } from "@/components/common/AuthorFooter";
 
@@ -21,18 +19,6 @@ export function SettingsSheet({ ctrl }: { ctrl: MehfilController }) {
   } = ctrl;
 
   const open = activeSheet === "settings";
-  const [copiedUri, setCopiedUri] = useState(false);
-
-  const copyRedirectUri = async () => {
-    if (!caps?.spotify_redirect_uri) return;
-    try {
-      await navigator.clipboard.writeText(caps.spotify_redirect_uri);
-      setCopiedUri(true);
-      setTimeout(() => setCopiedUri(false), 1800);
-    } catch {
-      // ignore clipboard restrictions
-    }
-  };
 
   return (
     <Drawer.Root open={open} onOpenChange={(o) => !o && setActiveSheet(null)}>
@@ -86,39 +72,6 @@ export function SettingsSheet({ ctrl }: { ctrl: MehfilController }) {
                   >
                     Connect Spotify
                   </motion.button>
-                </div>
-              )}
-
-              {caps?.spotify_redirect_uri && (
-                <div className="pt-[10px] border-t border-white/[0.06] flex flex-col gap-[6px]">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-faint">
-                    Spotify Redirect URI for this URL
-                  </span>
-                  <div className="flex items-center gap-[8px]">
-                    <code className="flex-1 min-w-0 truncate rounded-[10px] bg-control px-[10px] py-[8px] text-[12px] text-ink-2">
-                      {caps.spotify_redirect_uri}
-                    </code>
-                    <button
-                      type="button"
-                      onClick={copyRedirectUri}
-                      className="min-h-[36px] px-[10px] rounded-[10px] bg-control hover:bg-white/10 text-ink text-[12px] font-semibold flex items-center gap-[5px] shrink-0"
-                    >
-                      {copiedUri ? (
-                        <>
-                          <Check className="w-[14px] h-[14px] text-accent" />
-                          Copied
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-[14px] h-[14px]" />
-                          Copy
-                        </>
-                      )}
-                    </button>
-                  </div>
-                  <p className="text-[11px] text-muted">
-                    Add this exact URL under Spotify Developer Dashboard → Settings → Redirect URIs.
-                  </p>
                 </div>
               )}
             </section>
