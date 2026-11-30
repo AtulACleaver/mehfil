@@ -1,26 +1,74 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Mehfil design tokens */
+@theme {
+  /* Surfaces (darkest to lightest) */
+  --color-page: #0f0c10;          /* behind everything, iPad letterbox */
+  --color-field: #120e15;         /* text inputs, iPad sidebar, tab bar base */
+  --color-app: #17121a;           /* main app background */
+  --color-card: #1c171f;          /* cards on app bg */
+  --color-sheet: #1e1822;         /* bottom sheets */
+  --color-raised: #241c28;        /* hero card (Home) */
+  --color-control: #2d2432;       /* rows, tiles, mini-player, secondary buttons */
+  --color-glow: #4a1e2a;          /* Now Playing top glow (until art colour is sampled) */
+
+  /* Ink */
+  --color-ink: #f4ece2;           /* primary text + icons */
+  --color-ink-2: #d8c9d2;         /* chips, secondary bright */
+  --color-ink-3: #c9b9c0;         /* artist name on Now Playing */
+  --color-muted: #b9aab6;         /* secondary text */
+  --color-faint: #9a8c98;         /* placeholders, captions, timestamps */
+  --color-inactive: #8c7d8a;      /* inactive tab */
+  --color-line: rgb(255 255 255 / 0.07);
+
+  /* Accent (saffron) */
+  --color-accent: #f2a93b;
+  --color-accent-hover: #ffc56b;
+  --color-on-accent: #1a1208;     /* text/icons ON accent */
+  --color-accent-soft: #3a2a1c;   /* selected tile bg */
+  --color-accent-soft-ink: #ffd79a;
+  --color-danger: #c2414f;
+
+  /* Type */
+  --font-display: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+
+  /* Radii */
+  --radius-art-sm: 8px;
+  --radius-tile: 14px;
+  --radius-art: 16px;
+  --radius-card: 22px;
+  --radius-sheet: 28px;
+
+  /* Shadows */
+  --shadow-art: 0 26px 50px rgb(0 0 0 / 0.45);
+  --shadow-float: 0 10px 30px rgb(0 0 0 / 0.4);
+  --shadow-toast: 0 12px 30px rgb(0 0 0 / 0.45);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Native-feel resets for iPhone/iPad */
+html, body { height: 100%; background: var(--color-app); color: var(--color-ink); }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;            /* no whole-page rubber band */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;           /* no double-tap zoom delay */
+  user-select: none; -webkit-user-select: none;
+  -webkit-touch-callout: none;          /* no iOS long-press callout on our long-press targets */
+}
+input, textarea { user-select: text; -webkit-user-select: text; font-size: 16px; } /* 16px stops iOS zoom-on-focus */
+a { color: var(--color-accent); text-decoration: none; }
+a:hover { color: var(--color-accent-hover); }
+
+/* Safe areas: use these utilities on the shell */
+.pt-safe { padding-top: env(safe-area-inset-top); }
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+.pl-safe { padding-left: env(safe-area-inset-left); }
+.pr-safe { padding-right: env(safe-area-inset-right); }
+.scroll-y { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
 }

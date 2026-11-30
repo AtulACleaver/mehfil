@@ -1,21 +1,42 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Hanken_Grotesk, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const instrumentSerif = Instrument_Serif({
+  weight: "400",
+  style: ["normal", "italic"],
   subsets: ["latin"],
+  variable: "--font-instrument-serif",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const hankenGrotesk = Hanken_Grotesk({
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
+  variable: "--font-hanken",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+  viewportFit: "cover",
+  themeColor: "#17121a",
+};
 
 export const metadata: Metadata = {
-  title: "Mehfil | Intelligent Event & Party DJ",
-  description:
-    "Mehfil reads the room, adapts playlist energy, trims long intros, and flows seamlessly through every celebration.",
+  title: "Mehfil",
+  description: "An event DJ that reads the room.",
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: "/icon-192.png",
+    apple: "/apple-touch-icon.png",
+  },
+  appleWebApp: {
+    capable: true,
+    title: "Mehfil",
+    statusBarStyle: "black-translucent",
+  },
 };
 
 export default function RootLayout({
@@ -24,8 +45,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-zinc-950 text-zinc-100 min-h-screen`}>
+    <html
+      lang="en"
+      className={`${instrumentSerif.variable} ${hankenGrotesk.variable} dark`}
+    >
+      <body className="bg-app text-ink font-sans h-dvh overflow-hidden">
         {children}
       </body>
     </html>

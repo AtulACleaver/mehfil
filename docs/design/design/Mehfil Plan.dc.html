@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0f0c10;color:#f4ece2;font-family:'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#f2a93b;text-decoration:none}a:hover{color:#ffc56b;text-decoration:underline}
+</style>
+</helmet>
+
+<section data-screen-label="Plan" style="background:#0f0c10;color:#f4ece2;width:2040px;padding:72px 48px 120px;box-sizing:border-box;display:flex;flex-direction:column;gap:110px">
+
+<header style="display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:end">
+  <div style="display:flex;flex-direction:column;gap:18px">
+    <div style="font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#f2a93b;font-weight:600">Mehfil · Design plan v0.1</div>
+    <h1 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:104px;line-height:.95;letter-spacing:-.01em">A DJ you can hold<br><span style="font-style:italic;color:#f2a93b">in one hand.</span></h1>
+    <p style="margin:0;font-size:21px;line-height:1.5;color:#b9aab6;max-width:720px;text-wrap:pretty">Today Mehfil shows everything at once: presets, rules, queue, estimates. This plan turns it into a calm, music-app-style experience for iPhone and iPad. The room comes first. The DJ's thinking stays one tap away.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div style="background:#1c171f;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px"><div style="font-family:'Instrument Serif',serif;font-size:30px">The room first</div><div style="font-size:16px;line-height:1.45;color:#b9aab6">Artwork, song, vibe. Numbers and estimates move out of the way.</div></div>
+    <div style="background:#1c171f;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px"><div style="font-family:'Instrument Serif',serif;font-size:30px">One thumb</div><div style="font-size:16px;line-height:1.45;color:#b9aab6">Every party action is reachable in the bottom half of the phone.</div></div>
+    <div style="background:#1c171f;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px"><div style="font-family:'Instrument Serif',serif;font-size:30px">Mehfil whispers</div><div style="font-size:16px;line-height:1.45;color:#b9aab6">One-line toasts explain decisions, then fade. Tap one for the why.</div></div>
+    <div style="background:#1c171f;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px"><div style="font-family:'Instrument Serif',serif;font-size:30px">Never break the music</div><div style="font-size:16px;line-height:1.45;color:#b9aab6">Every change is planned as a fade, and every action can be undone.</div></div>
+  </div>
+</header>
+
+<div style="display:flex;flex-direction:column;gap:36px">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:15px;font-weight:700;letter-spacing:.16em;color:#f2a93b">01 — STRUCTURE</div>
+    <h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:56px">Three tabs, one player, sheets for the rest</h2>
+    <p style="margin:0;font-size:19px;color:#b9aab6;max-width:900px;line-height:1.5">This is the familiar music-app setup: tabs for finding music, a mini-player that's always there, and Now Playing as the party control. Everything else opens as a sheet over the music and closes with a downward swipe.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 60px 1.2fr 60px 1.6fr;align-items:stretch">
+    <div style="background:#1c171f;border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:14px">
+      <div style="font-size:13px;letter-spacing:.14em;color:#b9aab6;font-weight:600">TABS</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="background:#2a2230;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px"><span style="font-size:19px;font-weight:600">Home</span><span style="font-size:15px;color:#b9aab6">Resume tonight, or start a new one</span></div>
+        <div style="background:#2a2230;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px"><span style="font-size:19px;font-weight:600">Library</span><span style="font-size:15px;color:#b9aab6">Spotify playlists + Demo</span></div>
+        <div style="background:#2a2230;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px"><span style="font-size:19px;font-weight:600">Search</span><span style="font-size:15px;color:#b9aab6">Find a song and play it next</span></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;font-size:30px;color:#6e6070">→</div>
+    <div style="background:#2a1e22;border:1px solid #5a3a2a;border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:14px">
+      <div style="font-size:13px;letter-spacing:.14em;color:#f2a93b;font-weight:600">ALWAYS ON SCREEN</div>
+      <div style="background:#3a2a2c;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px"><span style="font-size:19px;font-weight:600">Mini-player</span><span style="font-size:15px;color:#c8b8b0">Above the tab bar. Drag it up to expand.</span></div>
+      <div style="display:flex;justify-content:center;font-size:22px;color:#a8806a">↓</div>
+      <div style="background:#3a2a2c;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px"><span style="font-size:19px;font-weight:600">Now Playing</span><span style="font-size:15px;color:#c8b8b0">The party console: song, vibe, and Tell Mehfil</span></div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;font-size:30px;color:#6e6070">→</div>
+    <div style="background:#1c171f;border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:14px">
+      <div style="font-size:13px;letter-spacing:.14em;color:#b9aab6;font-weight:600">SHEETS, ON DEMAND</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div style="background:#2a2230;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px"><span style="font-size:19px;font-weight:600">Moods</span><span style="font-size:15px;color:#b9aab6">All 9 presets; also the starting picker</span></div>
+        <div style="background:#2a2230;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px"><span style="font-size:19px;font-weight:600">Up Next</span><span style="font-size:15px;color:#b9aab6">Reorder, lock, remove</span></div>
+        <div style="background:#2a2230;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px"><span style="font-size:19px;font-weight:600">Why this song?</span><span style="font-size:15px;color:#b9aab6">Reasons + the DJ's log</span></div>
+        <div style="background:#2a2230;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px"><span style="font-size:19px;font-weight:600">Output</span><span style="font-size:15px;color:#b9aab6">Pick the Spotify speaker</span></div>
+        <div style="background:#2a2230;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px;grid-column:span 2"><span style="font-size:19px;font-weight:600">Settings</span><span style="font-size:15px;color:#b9aab6">Intro skipping and fade rules, AI provider, about. Set them once and forget them.</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:28px">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:15px;font-weight:700;letter-spacing:.16em;color:#f2a93b">FLOW — SETUP TO PARTY</div>
+    <h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:44px">Three steps to music, plus a setup you only do once</h2>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr 40px 1.3fr 40px 1fr;align-items:stretch">
+    <div style="background:#1c171f;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:700;color:#f2a93b">ONCE</span><span style="font-size:19px;font-weight:600">Connect Spotify</span><span style="font-size:15px;line-height:1.45;color:#b9aab6">Sign in and pick a default speaker. Or try the Demo playlist with no account.</span></div><div style="display:flex;align-items:center;justify-content:center;font-size:24px;color:#6e6070">→</div><div style="background:#1c171f;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:700;color:#f2a93b">01</span><span style="font-size:19px;font-weight:600">Pick a playlist</span><span style="font-size:15px;line-height:1.45;color:#b9aab6">From Home or Library. Tonight’s event sits at the top.</span></div><div style="display:flex;align-items:center;justify-content:center;font-size:24px;color:#6e6070">→</div><div style="background:#1c171f;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:700;color:#f2a93b">02</span><span style="font-size:19px;font-weight:600">Pick a starting mood</span><span style="font-size:15px;line-height:1.45;color:#b9aab6">One sheet, 9 tiles. The speaker is confirmed on the same screen.</span></div><div style="display:flex;align-items:center;justify-content:center;font-size:24px;color:#6e6070">→</div><div style="background:#2a1e22;border:1px solid #5a3a2a;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:700;color:#f2a93b">03</span><span style="font-size:19px;font-weight:600">Party</span><span style="font-size:15px;line-height:1.45;color:#b9aab6">Now Playing takes over. Mehfil sequences, trims intros, and fades. A toast explains each move.</span></div><div style="display:flex;align-items:center;justify-content:center;font-size:24px;color:#6e6070">→</div><div style="background:#1c171f;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:700;color:#f2a93b">ANYTIME</span><span style="font-size:19px;font-weight:600">Steer or hand off</span><span style="font-size:15px;line-height:1.45;color:#b9aab6">Tell Mehfil, change mood, or reorder. Switch devices with “Take over the party?”</span></div>
+  </div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:40px">
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:40px">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="font-size:15px;font-weight:700;letter-spacing:.16em;color:#f2a93b">02 — IPHONE</div>
+      <h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:56px">The five moments that matter</h2>
+    </div>
+    <p style="margin:0;font-size:17px;color:#b9aab6;max-width:520px;line-height:1.5">These are key frames, not the full app. They show where things live and how much is visible at once. The visual polish comes after we agree on these.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(5,360px);gap:36px;align-items:start">
+
+    <!-- 01 HOME -->
+    <div id="p1" style="display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;align-items:baseline;gap:12px"><span style="font-size:15px;font-weight:700;color:#f2a93b">01</span><span style="font-family:'Instrument Serif',serif;font-size:30px">Home</span></div>
+      <div style="width:360px;height:780px;border-radius:52px;border:9px solid #050405;box-sizing:border-box;background:#17121a;overflow:hidden;position:relative;box-shadow:0 40px 80px rgba(0,0,0,.5)">
+        <div style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:104px;height:30px;background:#000;border-radius:20px"></div>
+        <div style="height:50px;display:flex;justify-content:space-between;align-items:center;padding:4px 28px 0;font-size:15px;font-weight:600"><span>9:41</span><span style="display:flex;gap:5px;align-items:center"><span style="width:17px;height:10px;border-radius:2px;background:#f4ece2"></span><span style="width:24px;height:11px;border-radius:3px;border:1.5px solid #f4ece2;box-sizing:border-box;padding:1px"><span style="display:block;width:70%;height:100%;background:#f4ece2;border-radius:1px"></span></span></span></div>
+        <div style="padding:14px 20px 0;display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'Instrument Serif',serif;font-size:40px;line-height:1">Tonight</span><span style="width:34px;height:34px;border-radius:17px;background:#2d2432"></span></div>
+          <div style="background:#241c28;border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:14px">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:14px;overflow:hidden;height:150px"><div style="background:#8a3344"></div><div style="background:#c47a2c"></div><div style="background:#34507a"></div><div style="background:#5e3d70"></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+              <div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:18px;font-weight:600">Anniversary Night</span><span style="font-size:14px;color:#b9aab6">20 classics · starts Calm &amp; Elegant</span></div>
+              <span style="width:52px;height:52px;border-radius:26px;background:#f2a93b;color:#1a1208;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"></path></svg></span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:6px"><span style="font-size:19px;font-weight:600">Start something new</span><span style="font-size:14px;color:#f2a93b">See all</span></div>
+            <div style="display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.07)"><span style="width:48px;height:48px;border-radius:8px;background:#2f6b5a"></span><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:500">Sangeet Night</span><span style="font-size:13px;color:#b9aab6">Spotify · 64 songs</span></div></div>
+            <div style="display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.07)"><span style="width:48px;height:48px;border-radius:8px;background:#9c5a2e"></span><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:500">Retro Bollywood</span><span style="font-size:13px;color:#b9aab6">Spotify · 112 songs</span></div></div>
+          </div>
+        </div>
+        <div style="position:absolute;left:8px;right:8px;bottom:90px;height:58px;border-radius:16px;background:#2d2432;display:flex;align-items:center;gap:12px;padding:0 10px;box-shadow:0 10px 30px rgba(0,0,0,.4)">
+          <span style="width:40px;height:40px;border-radius:8px;background:#8a3344"></span>
+          <div style="flex:1;display:flex;flex-direction:column;gap:1px;min-width:0"><span style="font-size:15px;font-weight:600">Not playing</span><span style="font-size:12px;color:#b9aab6">Living Room · Spotify</span></div>
+          <span style="width:44px;height:44px;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#f4ece2"></path></svg></span>
+        </div>
+        <div style="position:absolute;left:0;right:0;bottom:0;height:82px;background:rgba(18,14,21,.96);border-top:1px solid rgba(255,255,255,.06);display:grid;grid-template-columns:repeat(3,1fr);padding-top:9px;box-sizing:border-box">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#f2a93b;font-size:11px;font-weight:600"><span style="width:24px;height:22px;border-radius:6px;background:#f2a93b"></span>Home</div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#8c7d8a;font-size:11px;font-weight:600"><span style="width:24px;height:22px;border-radius:6px;border:2px solid #8c7d8a;box-sizing:border-box"></span>Library</div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#8c7d8a;font-size:11px;font-weight:600"><span style="width:22px;height:22px;border-radius:11px;border:2px solid #8c7d8a;box-sizing:border-box"></span>Search</div>
+        </div>
+        <div style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:124px;height:5px;border-radius:3px;background:rgba(244,236,226,.55)"></div>
+      </div>
+      <sc-if value="{{ showNotes }}" hint-placeholder-val="{{ true }}">
+        <ol style="margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.45;color:#b9aab6">
+          <li>Home is never empty. "No playlist selected" becomes a ready-to-play card.</li>
+          <li>Pick an event or playlist and you get one question, the starting mood, and then it plays.</li>
+          <li>Spotify and Demo move into Library. Connecting Spotify becomes a one-time setup step.</li>
+        </ol>
+      </sc-if>
+    </div>
+
+    <!-- 02 NOW PLAYING -->
+    <div id="p2" style="display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;align-items:baseline;gap:12px"><span style="font-size:15px;font-weight:700;color:#f2a93b">02</span><span style="font-family:'Instrument Serif',serif;font-size:30px">Now Playing</span></div>
+      <div style="width:360px;height:780px;border-radius:52px;border:9px solid #050405;box-sizing:border-box;background:radial-gradient(130% 55% at 50% 0%,#4a1e2a 0%,#17121a 75%);overflow:hidden;position:relative;box-shadow:0 40px 80px rgba(0,0,0,.5)">
+        <div style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:104px;height:30px;background:#000;border-radius:20px"></div>
+        <div style="height:50px;display:flex;justify-content:space-between;align-items:center;padding:4px 28px 0;font-size:15px;font-weight:600"><span>9:41</span><span style="display:flex;gap:5px;align-items:center"><span style="width:17px;height:10px;border-radius:2px;background:#f4ece2"></span><span style="width:24px;height:11px;border-radius:3px;border:1.5px solid #f4ece2;box-sizing:border-box;padding:1px"><span style="display:block;width:70%;height:100%;background:#f4ece2;border-radius:1px"></span></span></span></div>
+        <div style="display:flex;justify-content:center;padding-top:4px"><span style="width:38px;height:5px;border-radius:3px;background:rgba(244,236,226,.35)"></span></div>
+        <sc-if value="{{ toastTop }}" hint-placeholder-val="{{ true }}">
+          <div style="position:absolute;top:58px;left:14px;right:14px;z-index:2;background:rgba(36,28,40,.94);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:11px 14px;display:flex;align-items:center;gap:11px;box-shadow:0 12px 30px rgba(0,0,0,.45)">
+            <span style="width:9px;height:9px;border-radius:5px;background:#f2a93b;flex-shrink:0"></span>
+            <div style="display:flex;flex-direction:column;gap:1px;flex:1"><span style="font-size:14px;font-weight:600">Slowing things down for dinner</span><span style="font-size:12px;color:#b9aab6">Next 4 songs are calmer · tap for why</span></div>
+            <span style="font-size:13px;font-weight:600;color:#f2a93b">Undo</span>
+          </div>
+        </sc-if>
+        <div style="padding:52px 24px 0;display:flex;flex-direction:column;gap:18px">
+          <div style="width:294px;height:294px;border-radius:16px;background:#8a3344;box-shadow:0 26px 50px rgba(0,0,0,.45)"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><div style="display:flex;flex-direction:column;gap:3px"><span style="font-family:'Instrument Serif',serif;font-size:30px;line-height:1.05">Tujhe Dekha To</span><span style="font-size:15px;color:#c9b9c0">Lata Mangeshkar, Kumar Sanu</span></div><span style="width:32px;height:32px;border-radius:16px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:16px;letter-spacing:1px">···</span></div>
+          <div style="display:flex;flex-direction:column;gap:6px"><div style="height:5px;border-radius:3px;background:rgba(255,255,255,.18);position:relative"><div style="position:absolute;left:0;top:0;bottom:0;width:38%;background:#f4ece2;border-radius:3px"></div></div><div style="display:flex;justify-content:space-between;font-size:12px;color:#b9aab6"><span>1:52</span><span>−3:11</span></div></div>
+          <div style="display:flex;justify-content:space-evenly;align-items:center">
+            <svg width="34" height="34" viewBox="0 0 24 24"><path d="M20 5v14l-9-7zM11 5v14l-9-7z" fill="#f4ece2"></path></svg>
+            <svg width="50" height="50" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1.2" fill="#f4ece2"></rect><rect x="14" y="4" width="4" height="16" rx="1.2" fill="#f4ece2"></rect></svg>
+            <svg width="34" height="34" viewBox="0 0 24 24"><path d="M4 5v14l9-7zM13 5v14l9-7z" fill="#f4ece2"></path></svg>
+          </div>
+        </div>
+        <div style="position:absolute;left:14px;right:14px;bottom:22px;display:flex;flex-direction:column;gap:10px">
+          <sc-if value="{{ toastBottom }}" hint-placeholder-val="{{ false }}">
+            <div style="align-self:center;background:rgba(36,28,40,.94);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:8px 14px;display:flex;align-items:center;gap:9px;font-size:13px"><span style="width:8px;height:8px;border-radius:4px;background:#f2a93b"></span>Slowing things down for dinner<span style="color:#f2a93b;font-weight:600">Why?</span></div>
+          </sc-if>
+          <div style="height:48px;border-radius:24px;background:#120e15;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;gap:10px;padding:0 5px 0 18px"><span style="font-size:15px;color:#9a8c98;flex:1">Tell Mehfil what the room needs…</span><span style="width:38px;height:38px;border-radius:19px;background:#f2a93b;color:#1a1208;display:flex;align-items:center;justify-content:center;font-weight:700">↑</span></div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <div style="flex:1;height:48px;border-radius:24px;background:rgba(255,255,255,.1);display:flex;align-items:center;gap:10px;padding:0 16px"><span style="width:9px;height:9px;border-radius:5px;background:#f2a93b"></span><span style="font-size:15px;color:#c9b9c0;white-space:nowrap">Calm &amp; Elegant</span><svg style="margin-left:auto;flex-shrink:0" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9a8c98" stroke-width="3" stroke-linecap="round"><path d="M6 15l6-6 6 6"></path></svg></div>
+            <span style="width:48px;height:48px;border-radius:24px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f4ece2" stroke-width="2"><rect x="6" y="2.5" width="12" height="19" rx="3"></rect><circle cx="12" cy="14.5" r="3"></circle><circle cx="12" cy="7" r="1" fill="#f4ece2"></circle></svg></span>
+            <span style="width:48px;height:48px;border-radius:24px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f4ece2" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"></path></svg></span>
+          </div>
+        </div>
+        <div style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:124px;height:5px;border-radius:3px;background:rgba(244,236,226,.55)"></div>
+      </div>
+      <sc-if value="{{ showNotes }}" hint-placeholder-val="{{ true }}">
+        <ol style="margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.45;color:#b9aab6">
+          <li>Swipe the artwork left or right to skip. No small buttons to hunt for at a party.</li>
+          <li>Tell Mehfil stays on the main screen: type what the room needs. Below it, the mood pill opens all 9 presets. No energy numbers anywhere.</li>
+          <li>The toast takes one line. It fades after 4 seconds, and Undo stays available.</li>
+        </ol>
+      </sc-if>
+    </div>
+
+    <!-- 03 VIBE SHEET -->
+    <div id="p3" style="display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;align-items:baseline;gap:12px"><span style="font-size:15px;font-weight:700;color:#f2a93b">03</span><span style="font-family:'Instrument Serif',serif;font-size:30px">Starting mood</span></div>
+      <div style="width:360px;height:780px;border-radius:52px;border:9px solid #050405;box-sizing:border-box;background:#0d0a0e;overflow:hidden;position:relative;box-shadow:0 40px 80px rgba(0,0,0,.5)">
+        <div style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:104px;height:30px;background:#000;border-radius:20px;z-index:3"></div>
+        <div style="height:50px;display:flex;justify-content:space-between;align-items:center;padding:4px 28px 0;font-size:15px;font-weight:600;color:#9a8c98"><span>9:41</span></div>
+        <div style="position:absolute;top:58px;left:16px;right:16px;height:120px;border-radius:24px 24px 0 0;background:#2a1820;opacity:.7"></div>
+        <div style="position:absolute;top:84px;left:0;right:0;bottom:0;background:#1e1822;border-radius:28px 28px 0 0;padding:10px 20px 0;display:flex;flex-direction:column;gap:20px">
+          <div style="display:flex;justify-content:center"><span style="width:38px;height:5px;border-radius:3px;background:rgba(244,236,226,.3)"></span></div>
+          <div style="display:flex;gap:12px;align-items:center"><span style="width:52px;height:52px;border-radius:10px;background:#8a3344;flex-shrink:0"></span><div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:13px;color:#b9aab6">Anniversary Night · 20 songs</span><span style="font-family:'Instrument Serif',serif;font-size:30px;line-height:1">How does it start?</span></div></div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+            <div style="height:92px;border-radius:16px;background:#2d2432;padding:12px;box-sizing:border-box;display:flex;align-items:flex-end;font-size:14px;font-weight:600">Romantic</div>
+            <div style="height:92px;border-radius:16px;background:#2d2432;padding:12px;box-sizing:border-box;display:flex;align-items:flex-end;font-size:14px;font-weight:600">Nostalgic</div>
+            <div style="height:92px;border-radius:16px;background:#3a2a1c;border:2px solid #f2a93b;padding:10px;box-sizing:border-box;display:flex;align-items:flex-end;font-size:14px;font-weight:600;color:#ffd79a">Calm &amp; Elegant</div>
+            <div style="height:92px;border-radius:16px;background:#2d2432;padding:12px;box-sizing:border-box;display:flex;align-items:flex-end;font-size:14px;font-weight:600">Family</div>
+            <div style="height:92px;border-radius:16px;background:#2d2432;padding:12px;box-sizing:border-box;display:flex;align-items:flex-end;font-size:14px;font-weight:600">Socializing</div>
+            <div style="height:92px;border-radius:16px;background:#2d2432;padding:12px;box-sizing:border-box;display:flex;align-items:flex-end;font-size:14px;font-weight:600">Celebration</div>
+            <div style="height:92px;border-radius:16px;background:#2d2432;padding:12px;box-sizing:border-box;display:flex;align-items:flex-end;font-size:14px;font-weight:600">Warm-up</div>
+            <div style="height:92px;border-radius:16px;background:#2d2432;padding:12px;box-sizing:border-box;display:flex;align-items:flex-end;font-size:14px;font-weight:600">High-Energy</div>
+            <div style="height:92px;border-radius:16px;background:#2d2432;padding:12px;box-sizing:border-box;display:flex;align-items:flex-end;font-size:14px;font-weight:600">Emotional</div>
+          </div>
+          <div style="height:54px;border-radius:27px;background:#f2a93b;color:#1a1208;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:700"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"></path></svg>Start with Calm &amp; Elegant</div>
+          <div style="font-size:13px;color:#9a8c98;text-align:center">Plays on Living Room · <span style="color:#f2a93b">Change</span></div>
+        </div>
+        <div style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:124px;height:5px;border-radius:3px;background:rgba(244,236,226,.55)"></div>
+      </div>
+      <sc-if value="{{ showNotes }}" hint-placeholder-val="{{ true }}">
+        <ol style="margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.45;color:#b9aab6">
+          <li>Tap a playlist and this sheet slides up. Pick a mood, hit Start. Two taps to music.</li>
+          <li>The speaker is confirmed here, so the first song never plays on the wrong device.</li>
+          <li>The same sheet opens from the mood pill mid-party. Tapping a tile switches the mood after the current song, no Apply button.</li>
+        </ol>
+      </sc-if>
+    </div>
+
+    <!-- 04 UP NEXT -->
+    <div id="p4" style="display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;align-items:baseline;gap:12px"><span style="font-size:15px;font-weight:700;color:#f2a93b">04</span><span style="font-family:'Instrument Serif',serif;font-size:30px">Up Next + transition</span></div>
+      <div style="width:360px;height:780px;border-radius:52px;border:9px solid #050405;box-sizing:border-box;background:#17121a;overflow:hidden;position:relative;box-shadow:0 40px 80px rgba(0,0,0,.5)">
+        <div style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:104px;height:30px;background:#000;border-radius:20px"></div>
+        <div style="height:50px;display:flex;justify-content:space-between;align-items:center;padding:4px 28px 0;font-size:15px;font-weight:600"><span>9:41</span><span style="display:flex;gap:5px;align-items:center"><span style="width:17px;height:10px;border-radius:2px;background:#f4ece2"></span><span style="width:24px;height:11px;border-radius:3px;border:1.5px solid #f4ece2;box-sizing:border-box;padding:1px"><span style="display:block;width:70%;height:100%;background:#f4ece2;border-radius:1px"></span></span></span></div>
+        <div style="padding:10px 20px 0;display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Instrument Serif',serif;font-size:36px;line-height:1">Up Next</span><span style="font-size:14px;color:#b9aab6">18 songs</span></div>
+          <div style="background:#2d2432;border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;gap:12px;align-items:center">
+              <span style="width:40px;height:40px;border-radius:20px;background:conic-gradient(#f2a93b 0 80%,rgba(255,255,255,.12) 80% 100%);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="width:32px;height:32px;border-radius:16px;background:#2d2432;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">12</span></span>
+              <div style="display:flex;flex-direction:column;gap:1px"><span style="font-size:15px;font-weight:600">Mixing into Pehla Nasha</span><span style="font-size:12px;color:#b9aab6">Fades in right before the vocals</span></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><span style="height:40px;border-radius:20px;background:#f2a93b;color:#1a1208;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">Mix now</span><span style="height:40px;border-radius:20px;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600">Let it finish</span></div>
+          </div>
+          <div style="display:flex;flex-direction:column">
+            <div style="display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span style="width:46px;height:46px;border-radius:8px;background:#c47a2c;flex-shrink:0"></span><div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">Pehla Nasha</span><span style="font-size:13px;color:#b9aab6">Udit Narayan, Sadhana Sargam</span></div><span style="display:flex;flex-direction:column;gap:3px;padding:8px"><span style="width:16px;height:2px;background:#6e6070"></span><span style="width:16px;height:2px;background:#6e6070"></span><span style="width:16px;height:2px;background:#6e6070"></span></span></div>
+            <div style="display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span style="width:46px;height:46px;border-radius:8px;background:#34507a;flex-shrink:0"></span><div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">Gulabi Aankhen</span><span style="font-size:13px;color:#b9aab6;display:flex;gap:6px;align-items:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f2a93b" stroke-width="2.5"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><span style="color:#f2a93b">Locked</span> · Mohammed Rafi</span></div><span style="display:flex;flex-direction:column;gap:3px;padding:8px"><span style="width:16px;height:2px;background:#6e6070"></span><span style="width:16px;height:2px;background:#6e6070"></span><span style="width:16px;height:2px;background:#6e6070"></span></span></div>
+            <div style="position:relative;height:65px;border-bottom:1px solid rgba(255,255,255,.06);overflow:hidden">
+              <div style="position:absolute;right:-20px;top:0;bottom:0;display:flex"><span style="width:78px;background:#f2a93b;color:#1a1208;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">Play next</span><span style="width:78px;background:#c2414f;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">Remove</span></div>
+              <div style="position:absolute;top:0;bottom:0;left:0;right:0;transform:translateX(-136px);background:#17121a;display:flex;gap:12px;align-items:center"><span style="width:46px;height:46px;border-radius:8px;background:#5e3d70;flex-shrink:0"></span><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">Tum Se Hi</span><span style="font-size:13px;color:#b9aab6">Mohit Chauhan</span></div></div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span style="width:46px;height:46px;border-radius:8px;background:#2f6b5a;flex-shrink:0"></span><div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">Lag Ja Gale</span><span style="font-size:13px;color:#b9aab6">Lata Mangeshkar</span></div><span style="display:flex;flex-direction:column;gap:3px;padding:8px"><span style="width:16px;height:2px;background:#6e6070"></span><span style="width:16px;height:2px;background:#6e6070"></span><span style="width:16px;height:2px;background:#6e6070"></span></span></div>
+          </div>
+        </div>
+        <div style="position:absolute;left:8px;right:8px;bottom:90px;height:58px;border-radius:16px;background:#2d2432;display:flex;align-items:center;gap:12px;padding:0 10px;box-shadow:0 10px 30px rgba(0,0,0,.4)">
+          <span style="width:40px;height:40px;border-radius:8px;background:#8a3344"></span>
+          <div style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-size:15px;font-weight:600">Tujhe Dekha To</span><span style="font-size:12px;color:#b9aab6">Living Room</span></div>
+          <svg width="26" height="26" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1.2" fill="#f4ece2"></rect><rect x="14" y="4" width="4" height="16" rx="1.2" fill="#f4ece2"></rect></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 5v14l9-7zM13 5v14l9-7z" fill="#f4ece2"></path></svg>
+        </div>
+        <div style="position:absolute;left:0;right:0;bottom:0;height:82px;background:rgba(18,14,21,.96);border-top:1px solid rgba(255,255,255,.06);display:grid;grid-template-columns:repeat(3,1fr);padding-top:9px;box-sizing:border-box">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#f2a93b;font-size:11px;font-weight:600"><span style="width:24px;height:22px;border-radius:6px;background:#f2a93b"></span>Home</div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#8c7d8a;font-size:11px;font-weight:600"><span style="width:24px;height:22px;border-radius:6px;border:2px solid #8c7d8a;box-sizing:border-box"></span>Library</div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#8c7d8a;font-size:11px;font-weight:600"><span style="width:22px;height:22px;border-radius:11px;border:2px solid #8c7d8a;box-sizing:border-box"></span>Search</div>
+        </div>
+        <div style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:124px;height:5px;border-radius:3px;background:rgba(244,236,226,.55)"></div>
+      </div>
+      <sc-if value="{{ showNotes }}" hint-placeholder-val="{{ true }}">
+        <ol style="margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.45;color:#b9aab6">
+          <li>Mix now / Let it finish only shows up during a transition. The ring counts down the 15 seconds.</li>
+          <li>Swipe a song left for Play next or Remove. Drag ≡ to reorder; long-press for more. Locked songs stay put.</li>
+          <li>The queue updates on its own, so the Refresh button goes away. Pull down on the list if you want to force it.</li>
+        </ol>
+      </sc-if>
+    </div>
+
+    <!-- 05 WHY -->
+    <div id="p5" style="display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;align-items:baseline;gap:12px"><span style="font-size:15px;font-weight:700;color:#f2a93b">05</span><span style="font-family:'Instrument Serif',serif;font-size:30px">"Why this song?"</span></div>
+      <div style="width:360px;height:780px;border-radius:52px;border:9px solid #050405;box-sizing:border-box;background:radial-gradient(130% 55% at 50% 0%,#3a1820 0%,#0d0a0e 75%);overflow:hidden;position:relative;box-shadow:0 40px 80px rgba(0,0,0,.5)">
+        <div style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:104px;height:30px;background:#000;border-radius:20px"></div>
+        <div style="height:50px;display:flex;justify-content:space-between;align-items:center;padding:4px 28px 0;font-size:15px;font-weight:600;color:#9a8c98"><span>9:41</span></div>
+        <div style="padding:20px 32px;opacity:.4"><div style="width:280px;height:230px;border-radius:16px;background:#8a3344"></div></div>
+        <div style="position:absolute;left:8px;right:8px;bottom:8px;background:#1e1822;border-radius:36px;padding:10px 20px 26px;display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;justify-content:center"><span style="width:38px;height:5px;border-radius:3px;background:rgba(244,236,226,.3)"></span></div>
+          <div style="display:flex;gap:12px;align-items:center"><span style="width:52px;height:52px;border-radius:10px;background:#c47a2c"></span><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;color:#b9aab6">Coming up</span><span style="font-family:'Instrument Serif',serif;font-size:28px;line-height:1">Pehla Nasha</span></div></div>
+          <div style="display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.4">
+            <div style="display:flex;gap:10px"><span style="width:6px;height:6px;border-radius:3px;background:#f2a93b;margin-top:8px;flex-shrink:0"></span>Soft and romantic, which fits the dinner mood you set</div>
+            <div style="display:flex;gap:10px"><span style="width:6px;height:6px;border-radius:3px;background:#f2a93b;margin-top:8px;flex-shrink:0"></span>A '92 classic the whole room will know</div>
+            <div style="display:flex;gap:10px"><span style="width:6px;height:6px;border-radius:3px;background:#f2a93b;margin-top:8px;flex-shrink:0"></span>Starts at 0:22, two seconds before the vocals</div>
+          </div>
+          <div style="font-size:12px;color:#9a8c98">Mood and intro timing are estimates.</div>
+          <div style="display:flex;flex-direction:column;gap:8px;padding-top:4px;border-top:1px solid rgba(255,255,255,.07)">
+            <span style="font-size:12px;letter-spacing:.12em;color:#9a8c98;font-weight:700;padding-top:10px">TONIGHT SO FAR</span>
+            <div style="display:flex;justify-content:space-between;font-size:14px"><span>Eased energy for dinner</span><span style="color:#9a8c98">8:42</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:14px"><span>Skipped a 40s intro</span><span style="color:#9a8c98">8:31</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><span style="height:46px;border-radius:23px;background:#2d2432;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600">Swap it</span><span style="height:46px;border-radius:23px;background:#f2a93b;color:#1a1208;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700">Lock it in</span></div>
+        </div>
+      </div>
+      <sc-if value="{{ showNotes }}" hint-placeholder-val="{{ true }}">
+        <ol style="margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.45;color:#b9aab6">
+          <li>Everything that used to sit on the main screen now lives here, written in plain language and only shown when someone asks.</li>
+          <li>The "Estimated" notes are now one line at the bottom, not a tag on every song.</li>
+          <li>"Tonight so far" is a log of what the DJ has done, so the host can check in anytime.</li>
+        </ol>
+      </sc-if>
+    </div>
+  </div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:40px">
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:40px">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="font-size:15px;font-weight:700;letter-spacing:.16em;color:#f2a93b">03 — IPAD</div>
+      <h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:56px">The DJ booth on a stand</h2>
+    </div>
+    <p style="margin:0;font-size:17px;color:#b9aab6;max-width:620px;line-height:1.5">On iPad, Now Playing doesn't hide behind the mini-player. It takes up the whole screen, with the queue and vibe next to it. Turn it to portrait and the sidebar folds into the iPhone-style tab bar.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:1180px 1fr;gap:48px;align-items:start">
+    <div style="width:1180px;height:820px;border-radius:44px;border:13px solid #050405;box-sizing:border-box;background:#17121a;overflow:hidden;position:relative;display:grid;grid-template-columns:240px 1fr;box-shadow:0 50px 100px rgba(0,0,0,.5)">
+      <div style="background:#120e15;padding:30px 18px;display:flex;flex-direction:column;gap:6px;border-right:1px solid rgba(255,255,255,.05)">
+        <span style="font-family:'Instrument Serif',serif;font-size:32px;padding:0 10px 18px">Mehfil</span>
+        <span style="padding:11px 12px;border-radius:12px;background:#2d2432;font-size:16px;font-weight:600;color:#f2a93b">Home</span>
+        <span style="padding:11px 12px;border-radius:12px;font-size:16px;font-weight:500">Library</span>
+        <span style="padding:11px 12px;border-radius:12px;font-size:16px;font-weight:500">Search</span>
+        <span style="font-size:12px;letter-spacing:.12em;color:#9a8c98;font-weight:700;padding:22px 12px 6px">PLAYLISTS</span>
+        <span style="padding:9px 12px;font-size:15px;color:#d8c9d2;display:flex;gap:10px;align-items:center"><span style="width:28px;height:28px;border-radius:6px;background:#8a3344"></span>Anniversary Night</span>
+        <span style="padding:9px 12px;font-size:15px;color:#d8c9d2;display:flex;gap:10px;align-items:center"><span style="width:28px;height:28px;border-radius:6px;background:#2f6b5a"></span>Sangeet Night</span>
+        <span style="padding:9px 12px;font-size:15px;color:#d8c9d2;display:flex;gap:10px;align-items:center"><span style="width:28px;height:28px;border-radius:6px;background:#9c5a2e"></span>Retro Bollywood</span>
+      </div>
+      <div style="position:relative;background:radial-gradient(90% 70% at 25% 0%,#3e1a24 0%,#17121a 70%);padding:34px 34px 28px;display:grid;grid-template-columns:1fr 360px;grid-template-rows:1fr auto;gap:28px;box-sizing:border-box">
+        <sc-if value="{{ showToast }}" hint-placeholder-val="{{ true }}">
+          <div style="position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:2;background:rgba(36,28,40,.95);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:10px 16px;display:flex;align-items:center;gap:11px;box-shadow:0 12px 30px rgba(0,0,0,.45);white-space:nowrap"><span style="width:9px;height:9px;border-radius:5px;background:#f2a93b"></span><span style="font-size:14px;font-weight:600">Slowing things down for dinner</span><span style="font-size:13px;color:#b9aab6">Next 4 songs are calmer</span><span style="font-size:13px;font-weight:600;color:#f2a93b">Why?</span></div>
+        </sc-if>
+        <div style="display:flex;flex-direction:column;gap:22px;justify-content:center;padding-top:20px">
+          <div style="width:380px;height:380px;border-radius:20px;background:#8a3344;box-shadow:0 30px 60px rgba(0,0,0,.45)"></div>
+          <div style="display:flex;flex-direction:column;gap:4px;max-width:380px"><span style="font-family:'Instrument Serif',serif;font-size:44px;line-height:1">Tujhe Dekha To</span><span style="font-size:18px;color:#c9b9c0">Lata Mangeshkar, Kumar Sanu</span></div>
+          <div style="max-width:380px;display:flex;flex-direction:column;gap:6px"><div style="height:6px;border-radius:3px;background:rgba(255,255,255,.18);position:relative"><div style="position:absolute;left:0;top:0;bottom:0;width:38%;background:#f4ece2;border-radius:3px"></div></div><div style="display:flex;justify-content:space-between;font-size:13px;color:#b9aab6"><span>1:52</span><span>−3:11</span></div></div>
+          <div style="display:flex;gap:44px;align-items:center;padding-left:40px">
+            <svg width="38" height="38" viewBox="0 0 24 24"><path d="M20 5v14l-9-7zM11 5v14l-9-7z" fill="#f4ece2"></path></svg>
+            <svg width="56" height="56" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1.2" fill="#f4ece2"></rect><rect x="14" y="4" width="4" height="16" rx="1.2" fill="#f4ece2"></rect></svg>
+            <svg width="38" height="38" viewBox="0 0 24 24"><path d="M4 5v14l9-7zM13 5v14l9-7z" fill="#f4ece2"></path></svg>
+          </div>
+        </div>
+        <div style="background:rgba(18,14,21,.6);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px;min-height:0">
+          <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Instrument Serif',serif;font-size:30px">Up Next</span><span style="font-size:14px;color:#b9aab6">18 songs</span></div>
+          <div style="background:#2d2432;border-radius:16px;padding:12px;display:flex;gap:12px;align-items:center"><span style="width:36px;height:36px;border-radius:18px;background:conic-gradient(#f2a93b 0 80%,rgba(255,255,255,.12) 80% 100%);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="width:28px;height:28px;border-radius:14px;background:#2d2432;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">12</span></span><span style="flex:1;font-size:14px;font-weight:600">Mixing into Pehla Nasha</span><span style="padding:8px 12px;border-radius:16px;background:#f2a93b;color:#1a1208;font-size:13px;font-weight:700">Mix now</span></div>
+          <div style="display:flex;gap:12px;align-items:center;padding:6px 0"><span style="width:44px;height:44px;border-radius:8px;background:#c47a2c"></span><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">Pehla Nasha</span><span style="font-size:13px;color:#b9aab6">Udit Narayan, Sadhana Sargam</span></div></div>
+          <div style="display:flex;gap:12px;align-items:center;padding:6px 0"><span style="width:44px;height:44px;border-radius:8px;background:#34507a"></span><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">Gulabi Aankhen</span><span style="font-size:13px;color:#f2a93b">Locked · <span style="color:#b9aab6">Mohammed Rafi</span></span></div></div>
+          <div style="display:flex;gap:12px;align-items:center;padding:6px 0"><span style="width:44px;height:44px;border-radius:8px;background:#5e3d70"></span><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">Tum Se Hi</span><span style="font-size:13px;color:#b9aab6">Mohit Chauhan</span></div></div>
+          <div style="display:flex;gap:12px;align-items:center;padding:6px 0"><span style="width:44px;height:44px;border-radius:8px;background:#2f6b5a"></span><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">Lag Ja Gale</span><span style="font-size:13px;color:#b9aab6">Lata Mangeshkar</span></div></div>
+        </div>
+        <div style="grid-column:span 2;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center">
+          <div style="display:flex;gap:8px">
+            <span style="padding:12px 16px;border-radius:22px;background:#3a2a1c;border:1.5px solid #f2a93b;color:#ffd79a;font-size:14px;font-weight:600">Calm &amp; Elegant</span>
+            <span style="padding:12px 16px;border-radius:22px;background:#2d2432;font-size:14px;font-weight:600">Nostalgic</span>
+            <span style="padding:12px 16px;border-radius:22px;background:#2d2432;font-size:14px;font-weight:600">Celebration</span>
+            <span style="padding:12px 16px;border-radius:22px;background:#2d2432;font-size:14px;font-weight:600">More…</span>
+          </div>
+          <div style="height:48px;border-radius:24px;background:#120e15;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;gap:10px;padding:0 6px 0 18px"><span style="width:9px;height:9px;border-radius:5px;background:#f2a93b"></span><span style="font-size:15px;color:#9a8c98;flex:1">Tell Mehfil what the room needs…</span><span style="width:36px;height:36px;border-radius:18px;background:#f2a93b;color:#1a1208;display:flex;align-items:center;justify-content:center;font-weight:700">↑</span></div>
+          <span style="height:48px;padding:0 16px;border-radius:24px;background:rgba(255,255,255,.1);display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f4ece2" stroke-width="2"><rect x="6" y="2.5" width="12" height="19" rx="3"></rect><circle cx="12" cy="14.5" r="3"></circle></svg>Living Room</span>
+        </div>
+      </div>
+    </div>
+    <sc-if value="{{ showNotes }}" hint-placeholder-val="{{ true }}">
+      <ol style="margin:0;padding:0 0 0 22px;display:flex;flex-direction:column;gap:16px;font-size:17px;line-height:1.5;color:#b9aab6">
+        <li><span style="color:#f4ece2;font-weight:600">Everything you need at a glance.</span> The song, what's next, and the vibe are all on screen. Tapping a song in the queue opens "Why this song?" as a popover.</li>
+        <li><span style="color:#f4ece2;font-weight:600">The bottom strip is for the host.</span> The three most-used moods, Tell Mehfil, and the speaker picker are all within thumb reach on a stand.</li>
+        <li><span style="color:#f4ece2;font-weight:600">Touch targets get bigger, not smaller.</span> Someone tapping at arm's length still hits the right thing.</li>
+        <li><span style="color:#f4ece2;font-weight:600">One device runs the party.</span> Open Mehfil on the iPhone while the iPad is playing and it asks "Take over the party?" One tap moves control and playback; the iPad drops to a quiet "Playing on iPhone" screen.</li>
+        <li><span style="color:#f4ece2;font-weight:600">Party mode, a stretch goal.</span> A full-screen view with just the artwork and title. Guests see what's playing, and nothing can be changed by accident.</li>
+      </ol>
+    </sc-if>
+  </div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:36px">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:15px;font-weight:700;letter-spacing:.16em;color:#f2a93b">04 — TOUCH</div>
+    <h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:56px">How it should feel under the thumb</h2>
+    <p style="margin:0;font-size:19px;color:#b9aab6;max-width:960px;line-height:1.5">Everything follows your finger and settles with a spring instead of a fixed animation, so letting go mid-swipe looks natural. Every action responds within one frame.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+    <div style="background:#1c171f;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;letter-spacing:.14em;color:#f2a93b;font-weight:700">NOW PLAYING</span><span style="font-size:20px;font-weight:600">Swipe the artwork</span><span style="font-size:15px;line-height:1.45;color:#b9aab6">Swipe left to skip, right to go back. The art follows your finger and springs back if you let go early.</span></div>
+    <div style="background:#1c171f;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;letter-spacing:.14em;color:#f2a93b;font-weight:700">EVERYWHERE</span><span style="font-size:20px;font-weight:600">Drag the mini-player up</span><span style="font-size:15px;line-height:1.45;color:#b9aab6">It grows into Now Playing, and the artwork moves with it. Pull down anywhere to shrink it back.</span></div>
+    <div style="background:#1c171f;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;letter-spacing:.14em;color:#f2a93b;font-weight:700">ANY SONG</span><span style="font-size:20px;font-weight:600">Long-press a track</span><span style="font-size:15px;line-height:1.45;color:#b9aab6">The row lifts slightly and a menu opens: Play next, Lock, Remove, Why this song? Works in Library, Search, and Up Next.</span></div>
+    <div style="background:#1c171f;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;letter-spacing:.14em;color:#f2a93b;font-weight:700">MOOD SHEET</span><span style="font-size:20px;font-weight:600">Tap a mood</span><span style="font-size:15px;line-height:1.45;color:#b9aab6">Applies right away and schedules the transition. You can undo from the toast for 5 seconds.</span></div>
+    <div style="background:#1c171f;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;letter-spacing:.14em;color:#f2a93b;font-weight:700">UP NEXT</span><span style="font-size:20px;font-weight:600">Swipe a song left</span><span style="font-size:15px;line-height:1.45;color:#b9aab6">Shows Play next and Remove. Swipe all the way to remove it, with a short undo.</span></div>
+    <div style="background:#1c171f;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;letter-spacing:.14em;color:#f2a93b;font-weight:700">UP NEXT</span><span style="font-size:20px;font-weight:600">Drag the handle</span><span style="font-size:15px;line-height:1.45;color:#b9aab6">Grab ≡ and the song lifts while the others slide out of the way. Locked songs stay in place.</span></div>
+    <div style="background:#1c171f;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;letter-spacing:.14em;color:#f2a93b;font-weight:700">ANYWHERE</span><span style="font-size:20px;font-weight:600">Tap the toast</span><span style="font-size:15px;line-height:1.45;color:#b9aab6">Opens "Why this song?". If you ignore it, it fades after 4 seconds. Swipe it up to dismiss.</span></div>
+    <div style="background:#1c171f;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;letter-spacing:.14em;color:#f2a93b;font-weight:700">ALL SHEETS</span><span style="font-size:20px;font-weight:600">Pull a sheet down</span><span style="font-size:15px;line-height:1.45;color:#b9aab6">It follows your finger, stretches a little at the top, and closes once you pull it a third of the way.</span></div>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start">
+  <div style="display:flex;flex-direction:column;gap:28px">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="font-size:15px;font-weight:700;letter-spacing:.16em;color:#f2a93b">05 — WHAT GOES AWAY</div>
+      <h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:56px">Testing details, moved out of sight</h2>
+    </div>
+    <div style="display:flex;flex-direction:column">
+      <div style="display:grid;grid-template-columns:1fr 32px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px;letter-spacing:.12em;font-weight:700;color:#9a8c98"><span>ON SCREEN TODAY</span><span></span><span>WHERE IT GOES</span></div>
+      <div style="display:grid;grid-template-columns:1fr 32px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:17px"><span style="color:#b9aab6">"v1.0 • Event DJ" in the header</span><span style="color:#6e6070">→</span><span>Settings → About</span></div>
+      <div style="display:grid;grid-template-columns:1fr 32px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:17px"><span style="color:#b9aab6">Library / Demo / Connect Spotify buttons</span><span style="color:#6e6070">→</span><span>Library tab, plus a one-time setup step</span></div>
+      <div style="display:grid;grid-template-columns:1fr 32px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:17px"><span style="color:#b9aab6">9 mood presets always visible</span><span style="color:#6e6070">→</span><span>Mood sheet. The current mood shows as a pill.</span></div>
+      <div style="display:grid;grid-template-columns:1fr 32px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:17px"><span style="color:#b9aab6">4 example prompts</span><span style="color:#6e6070">→</span><span>2 suggestions that change with the room</span></div>
+      <div style="display:grid;grid-template-columns:1fr 32px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:17px"><span style="color:#b9aab6">Fine-Tune &amp; Intro Rules</span><span style="color:#6e6070">→</span><span>Settings → Transitions (on by default)</span></div>
+      <div style="display:grid;grid-template-columns:1fr 32px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:17px"><span style="color:#b9aab6">"AI-sequenced" label + Refresh</span><span style="color:#6e6070">→</span><span>Updates on its own; pull down to force it</span></div>
+      <div style="display:grid;grid-template-columns:1fr 32px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:17px"><span style="color:#b9aab6">"Estimated" tags, energy numbers, BPM</span><span style="color:#6e6070">→</span><span>Removed. Moods only; one estimate line in "Why this song?"</span></div>
+      <div style="display:grid;grid-template-columns:1fr 32px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:17px"><span style="color:#b9aab6">Mix Now / Let Finish panel</span><span style="color:#6e6070">→</span><span>Shows up only during a transition</span></div>
+      <div style="display:grid;grid-template-columns:1fr 32px 1fr;gap:12px;padding:14px 0;font-size:17px"><span style="color:#b9aab6">Selection explanations</span><span style="color:#6e6070">→</span><span>Toast → "Why this song?" → Tonight so far</span></div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:28px">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="font-size:15px;font-weight:700;letter-spacing:.16em;color:#f2a93b">06 — WEB APP GROUNDWORK</div>
+      <h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:56px">Making Safari feel native</h2>
+    </div>
+    <div style="background:#2a1e22;border:1px solid #5a3a2a;border-radius:20px;padding:22px 24px;display:flex;flex-direction:column;gap:8px">
+      <span style="font-size:12px;letter-spacing:.14em;color:#f2a93b;font-weight:700">REALITY CHECK · SHAPES THE DESIGN</span>
+      <span style="font-size:17px;line-height:1.5">Safari on iPhone can't play Spotify audio itself. So Mehfil is the <span style="color:#ffd79a">brain and remote</span>, and the Spotify app on the same phone plays the sound in the background. You tap Play in Mehfil, and it plays from your phone. If Spotify is asleep, a "Wake Spotify" button opens it once. iOS also blocks volume control, so on iPhone the fades become clean jumps to the vocals.</span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <div style="background:#1c171f;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px"><span style="font-size:19px;font-weight:600">Installs like an app</span><span style="font-size:15px;line-height:1.5;color:#b9aab6">Web manifest with <span style="color:#d8c9d2">display: standalone</span>, a home-screen icon, and a dark theme color. Uses <span style="color:#d8c9d2">viewport-fit=cover</span> and safe-area padding so nothing sits under the notch or home bar.</span></div>
+      <div style="background:#1c171f;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px"><span style="font-size:19px;font-weight:600">No browser feel</span><span style="font-size:15px;line-height:1.5;color:#b9aab6">Turn off double-tap zoom and the tap highlight, stop the whole page from rubber-banding (only lists scroll), use <span style="color:#d8c9d2">100dvh</span> layouts, and keep every tap target at least 44pt.</span></div>
+      <div style="background:#1c171f;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px"><span style="font-size:19px;font-weight:600">Gestures</span><span style="font-size:15px;line-height:1.5;color:#b9aab6">Use Pointer Events with a gesture and spring library, animating transform and opacity only so it stays smooth at 120Hz on ProMotion screens.</span></div>
+      <div style="background:#1c171f;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px"><span style="font-size:19px;font-weight:600">Through the night</span><span style="font-size:15px;line-height:1.5;color:#b9aab6">Use Screen Wake Lock so the iPad on its stand doesn't sleep. Reconnect quietly when the app comes back into view. iOS Safari has no vibration API, so the "clicks" have to come from visual snaps.</span></div>
+    </div>
+  </div>
+</div>
+
+<div style="background:#1c171f;border-radius:28px;padding:36px 40px;display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center">
+  <span style="font-family:'Instrument Serif',serif;font-size:44px;line-height:1">What comes next</span>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;font-size:17px;line-height:1.5;color:#b9aab6">
+    <div><span style="color:#f2a93b;font-weight:700">1 · </span><span style="color:#f4ece2">Agree on this structure.</span> Mark up anything you'd move or cut.</div>
+    <div><span style="color:#f2a93b;font-weight:700">2 · </span><span style="color:#f4ece2">Build a working prototype</span> of Now Playing, Vibe, and Up Next with real gestures, to try on your phone.</div>
+    <div><span style="color:#f2a93b;font-weight:700">3 · </span><span style="color:#f4ece2">Then the visual system:</span> type, color, motion, and icons, ready to hand off to the Next.js app.</div>
+  </div>
+</div>
+
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showNotes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Board&quot;},&quot;showToast&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;DJ toast&quot;},&quot;toastPosition&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Top&quot;,&quot;Bottom&quot;],&quot;default&quot;:&quot;Top&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;DJ toast&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const pos = this.props.toastPosition ?? "Top";
+    const showToast = this.props.showToast ?? true;
+    return {
+      showNotes: this.props.showNotes ?? true,
+      showToast,
+      toastTop: showToast && pos === "Top",
+      toastBottom: showToast && pos === "Bottom"
+    };
+  }
+}
+</script>
+</body>
+</html>

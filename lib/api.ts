@@ -79,6 +79,7 @@ export interface SpotifyDevice {
   type: string;
   is_active: boolean;
   volume_percent: number | null;
+  supports_volume?: boolean;
 }
 
 export interface PlaybackState {
@@ -142,7 +143,8 @@ export const api = {
   logoutSpotify: () => req("/auth/spotify/logout", { method: "POST" }),
   listPlaylists: () => req<Playlist[]>("/playlists"),
   loadDemoPlaylist: () => req<Playlist>("/playlists/demo", { method: "POST" }),
-  listRemoteSpotifyPlaylists: () => req<Array<{ spotify_id: string; name: string; track_count: number }>>("/playlists/spotify/remote"),
+  listRemoteSpotifyPlaylists: () =>
+    req<Array<{ spotify_id: string; name: string; track_count: number; image_url?: string | null }>>("/playlists/spotify/remote"),
   importSpotifyPlaylist: (spotifyId: string) => req<Playlist>(`/playlists/spotify/${spotifyId}/import`, { method: "POST" }),
   reanalyzePlaylist: (playlistId: number) => req<{ updated: number; llm_analyzed: number }>(`/playlists/${playlistId}/reanalyze`, { method: "POST" }),
   selectPlaylist: (id: number) => req<DJSession>(`/playlists/${id}/select`, { method: "POST" }),
