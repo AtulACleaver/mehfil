@@ -44,9 +44,8 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for the Spotify API investigation, syst
    uv run uvicorn app.main:app --reload --port 8000
    ```
 
-2. **Frontend:**
+2. **Frontend (from repo root):**
    ```bash
-   cd frontend
    npm install
    npm run dev
    ```
@@ -55,7 +54,7 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for the Spotify API investigation, syst
 3. **Run Tests & Build:**
    ```bash
    cd backend && uv run pytest -v
-   cd frontend && npm run build
+   cd .. && npm run build
    ```
 
 ### Option B: Vercel CLI (`vercel dev`)
