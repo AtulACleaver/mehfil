@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { MehfilController, TabKey } from "@/app/hooks/useMehfil";
 import { AlbumArt } from "@/components/common/AlbumArt";
+import { AuthorFooter } from "@/components/common/AuthorFooter";
 import { Home } from "@/components/home/Home";
 import { Library } from "@/components/library/Library";
 import { SearchTab } from "@/components/search/SearchTab";
@@ -54,7 +55,7 @@ export function AppShell({ ctrl }: { ctrl: MehfilController }) {
   // Desktop / iPad Landscape (>= 1024px)
   if (isWide) {
     return (
-      <div className="h-dvh w-screen bg-app text-ink grid grid-cols-[240px_1fr] grid-rows-[minmax(0,1fr)] overflow-hidden">
+      <div className="h-dvh w-screen bg-app text-ink grid grid-cols-[240px_1fr] grid-rows-[minmax(0,1fr)_auto] overflow-hidden">
         {/* 240px Sidebar */}
         <aside className="bg-field border-r border-white/[0.05] px-[18px] py-[30px] flex flex-col min-h-0">
           <div className="font-display text-[32px] leading-none text-ink px-[10px] pb-[18px]">
@@ -174,6 +175,8 @@ export function AppShell({ ctrl }: { ctrl: MehfilController }) {
           {activeTab === "library" && <Library ctrl={ctrl} />}
           {activeTab === "search" && <SearchTab ctrl={ctrl} />}
         </main>
+
+        <AuthorFooter variant="bar" appVersion={ctrl.caps?.version} />
       </div>
     );
   }

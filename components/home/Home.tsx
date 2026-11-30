@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { Play, User } from "lucide-react";
 import { MehfilController } from "@/app/hooks/useMehfil";
 import { AlbumArt, PlaylistMosaic } from "@/components/common/AlbumArt";
+import { AuthorFooter } from "@/components/common/AuthorFooter";
 
 export function Home({ ctrl }: { ctrl: MehfilController }) {
   const {
@@ -177,6 +178,8 @@ export function Home({ ctrl }: { ctrl: MehfilController }) {
             </motion.button>
           )}
         </section>
+
+        <AuthorFooter appVersion={caps?.version} />
       </div>
     </div>
   );

@@ -267,9 +267,9 @@ export function UpNextPanel({
         <h2 className={`font-display leading-none text-ink ${compact ? "text-[30px]" : "text-[36px]"}`}>
           Up Next
         </h2>
-        <span className="text-[14px] text-muted">
-          {refreshing ? "Refreshing…" : `${queue.length} songs`}
-        </span>
+        {refreshing && (
+          <span className="text-[14px] text-muted">Refreshing…</span>
+        )}
       </div>
 
       <TransitionCard ctrl={ctrl} compact={compact} />

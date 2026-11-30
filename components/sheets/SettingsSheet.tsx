@@ -5,6 +5,7 @@ import { Drawer } from "vaul";
 import { motion } from "motion/react";
 import { Check, Copy } from "lucide-react";
 import { MehfilController } from "@/app/hooks/useMehfil";
+import { AuthorFooter } from "@/components/common/AuthorFooter";
 
 export function SettingsSheet({ ctrl }: { ctrl: MehfilController }) {
   const {
@@ -218,9 +219,7 @@ export function SettingsSheet({ ctrl }: { ctrl: MehfilController }) {
             </section>
 
             {/* About */}
-            <div className="text-center text-[13px] text-faint pt-1">
-              Mehfil v{caps?.version || "1.0"} · Event DJ
-            </div>
+            <AuthorFooter appVersion={caps?.version || "1.0"} />
           </div>
         </Drawer.Content>
       </Drawer.Portal>

@@ -55,7 +55,7 @@ def test_mood_command_gradual_dance_floor(client):
     assert session["target_energy"] <= 7
 
     queue = client.get("/api/dj/queue").json()
-    assert len(queue) == 5
+    assert len(queue) > 5
     for item in queue:
         assert item["reason"]
         assert item["track"]["analysis"]["energy"] >= 4
@@ -275,6 +275,22 @@ def test_select_device_transfers_with_play_flag_and_reports_errors(client, monke
     assert res_err.status_code == 200
     assert res_err.json()["status"] == "error"
     assert res_err.json()["error"] == "Device not found"
+
+
+def test_upnext_fills_all_songs_matching_selected_mood(client):
+    client.post("/api/playlists/demo")
+
+    # Calm & Elegant should fill with all calm/dinner/romantic tracks (>5) and omit peak club bangers
+    client.patch("/api/dj/mood", json={"mood_preset": "Calm & Elegant"})
+    calm_queue = client.get("/api/dj/queue").json()
+    assert len(calm_queue) > 5
+    assert all(item["track"]["analysis"]["energy"] <= 5 for item in calm_queue)
+
+    # High-Energy Party should fill with all high-energy/party tracks (>5) and omit slow ballads
+    client.patch("/api/dj/mood", json={"mood_preset": "High-Energy Party"})
+    party_queue = client.get("/api/dj/queue").json()
+    assert len(party_queue) > 5
+    assert all(item["track"]["analysis"]["energy"] >= 6 for item in party_queue)
 
 
 

@@ -832,7 +832,7 @@ export function useMehfil() {
         title: `Shifting to ${preset}`,
         subtitle: pb.planned_transition_ms
           ? "Mixing smoothly in 15s · tap for why"
-          : `Next ${q.length} songs updated · tap for why`,
+          : "Up Next updated for this mood · tap for why",
         track: nextItem?.track,
         queueItem: nextItem,
         reasons: cleanHumanReasons(nextItem?.track, nextItem?.reason, undefined, pb.transition_reason, preset),
@@ -864,7 +864,7 @@ export function useMehfil() {
           title: updated.musical_direction_note || `Switched to ${updated.mood_preset}`,
           subtitle: pb.planned_transition_ms
             ? "Mixing smoothly in 15s · tap for why"
-            : `Next ${q.length} songs adapted · tap for why`,
+            : "Up Next adapted · tap for why",
           track: nextItem?.track,
           queueItem: nextItem,
           reasons: cleanHumanReasons(nextItem?.track, nextItem?.reason, undefined, pb.transition_reason, updated.mood_preset),

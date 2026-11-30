@@ -256,10 +256,48 @@ def compute_start_position_ms(
     return target_ms, f"Skipping intro: 2s before vocals (at {target_ms // 1000}s)"
 
 
-def rebuild_queue(db: Session, session: DJSession, desired_count: int = 5) -> list[QueueItem]:
+def track_matches_mood(analysis: TrackAnalysis | None, session: DJSession) -> bool:
+    """Return True when a track belongs in the active session's mood/energy profile."""
+    if not analysis:
+        return True
+
+    preset_cfg = MOOD_PRESETS.get(session.mood_preset, {})
+    preferred_contexts = set(preset_cfg.get("preferred_contexts", []))
+    track_contexts = set(analysis.suitable_contexts or [])
+    if preferred_contexts & track_contexts:
+        return True
+
+    mood_norm = (analysis.mood or "").lower()
+    preset_norm = (session.mood_preset or "").lower()
+    mood_groups = (
+        ("romantic", "romantic"),
+        ("nostalgic", "nostalg"),
+        ("emotional", "emotional"),
+        ("calm", "calm"),
+        ("celebration", "celebrat"),
+        ("party", "party"),
+        ("party", "energetic"),
+        ("party", "upbeat"),
+        ("dance", "dance"),
+        ("dance", "upbeat"),
+        ("dance", "celebrat"),
+    )
+    for preset_kw, track_kw in mood_groups:
+        if preset_kw in preset_norm and track_kw in mood_norm:
+            return True
+
+    if session.energy_direction == "ramp_up" and analysis.energy >= max(6, session.target_energy - 1):
+        return True
+    if session.energy_direction == "cool_down" and analysis.energy <= min(5, session.target_energy + 1):
+        return True
+    return False
+
+
+def rebuild_queue(db: Session, session: DJSession, desired_count: int | None = None) -> list[QueueItem]:
     """
     Generate or replenish the upcoming queue for the active playlist.
-    Preserves locked queue items and adapts unlocked ones to mood & energy shifts.
+    Fills Up Next with all eligible tracks matching the active mood (capped at 100),
+    preserving locked queue items and adapting ordering to mood & energy shifts.
     """
     if not session.active_playlist_id:
         return []
@@ -297,12 +335,22 @@ def rebuild_queue(db: Session, session: DJSession, desired_count: int = 5) -> li
     if not all_tracks:
         return locked_items
 
-    candidates = [t for t in all_tracks if t.id not in excluded_ids]
-    if len(candidates) < desired_count:
-        hard_exclude = {item.track_id for item in locked_items}
-        if session.current_track_id:
-            hard_exclude.add(session.current_track_id)
-        candidates = [t for t in all_tracks if t.id not in hard_exclude]
+    hard_exclude = {item.track_id for item in locked_items}
+    if session.current_track_id:
+        hard_exclude.add(session.current_track_id)
+
+    unplayed = [t for t in all_tracks if t.id not in excluded_ids and t.analysis is not None]
+    if not unplayed:
+        unplayed = [t for t in all_tracks if t.id not in hard_exclude and t.analysis is not None]
+
+    candidates = [t for t in unplayed if track_matches_mood(t.analysis, session)]
+    if not candidates:
+        mood_recycled = [
+            t
+            for t in all_tracks
+            if t.id not in hard_exclude and t.analysis is not None and track_matches_mood(t.analysis, session)
+        ]
+        candidates = mood_recycled or unplayed
 
     prev_energy = session.target_energy
     recent_artists: set[str] = set()
@@ -315,7 +363,11 @@ def rebuild_queue(db: Session, session: DJSession, desired_count: int = 5) -> li
             recent_moods.append(curr.analysis.mood)
 
     new_items: list[QueueItem] = []
-    slots_needed = max(0, desired_count - len(locked_items))
+    slots_needed = (
+        max(0, desired_count - len(locked_items))
+        if desired_count is not None
+        else min(len(candidates), 100)
+    )
     chosen_ids: set[int] = set()
 
     for step in range(slots_needed):
