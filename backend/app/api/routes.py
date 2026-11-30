@@ -54,13 +54,15 @@ def _get_or_create_session(db: Session) -> DJSession:
 
 
 def _resolve_spotify_redirect_uri(request: Request) -> str:
-    if settings.spotify_redirect_uri:
-        return settings.spotify_redirect_uri
+    configured = settings.effective_spotify_redirect_uri
+    if configured:
+        return configured
     fwd_host = request.headers.get("x-forwarded-host")
     fwd_proto = request.headers.get("x-forwarded-proto", "https")
     if fwd_host:
         return f"{fwd_proto}://{fwd_host}/api/auth/spotify/callback"
-    return settings.effective_spotify_redirect_uri
+    base = str(request.base_url).rstrip("/")
+    return f"{base}/api/auth/spotify/callback"
 
 
 @router.get("/health")

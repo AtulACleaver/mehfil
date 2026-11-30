@@ -161,3 +161,19 @@ def test_health_and_capabilities_mehfil_v1(client):
     assert caps.json()["version"] == "1.0.0"
 
 
+def test_vercel_ignores_local_sqlite_and_localhost_urls(monkeypatch):
+    from app.config import Settings
+
+    monkeypatch.setenv("VERCEL", "1")
+    s = Settings(
+        database_url="sqlite:///./ai_party_dj.db",
+        frontend_url="http://localhost:3000",
+        spotify_redirect_uri="http://127.0.0.1:8000/api/auth/spotify/callback",
+    )
+    assert s.normalized_database_url == "sqlite:////tmp/mehfil.db"
+    assert s.persistence_mode == "ephemeral_tmp"
+    assert s.effective_frontend_url == ""
+    assert s.effective_spotify_redirect_uri == ""
+
+
+

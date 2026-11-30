@@ -36,6 +36,9 @@ class Settings(BaseSettings):
             return url.replace("postgres://", "postgresql+psycopg://", 1)
         if url.startswith("postgresql://") and "+psycopg" not in url:
             return url.replace("postgresql://", "postgresql+psycopg://", 1)
+        # Guard against relative SQLite paths pasted into Vercel's read-only filesystem
+        if self.is_vercel and url.startswith("sqlite:///") and not url.startswith("sqlite:////tmp"):
+            return "sqlite:////tmp/mehfil.db"
         return url
 
     @property
@@ -54,6 +57,8 @@ class Settings(BaseSettings):
     @property
     def effective_frontend_url(self) -> str:
         if self.frontend_url:
+            if self.is_vercel and ("localhost" in self.frontend_url or "127.0.0.1" in self.frontend_url):
+                return ""
             return self.frontend_url.rstrip("/")
         if self.is_vercel:
             return ""
@@ -62,8 +67,10 @@ class Settings(BaseSettings):
     @property
     def effective_spotify_redirect_uri(self) -> str:
         if self.spotify_redirect_uri:
+            if self.is_vercel and ("localhost" in self.spotify_redirect_uri or "127.0.0.1" in self.spotify_redirect_uri):
+                return ""
             return self.spotify_redirect_uri
-        return "http://127.0.0.1:8000/api/auth/spotify/callback"
+        return "" if self.is_vercel else "http://127.0.0.1:8000/api/auth/spotify/callback"
 
     @property
     def spotify_configured(self) -> bool:
