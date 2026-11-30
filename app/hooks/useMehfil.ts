@@ -88,6 +88,13 @@ export function detectDeviceFormFactor(): DeviceFormFactor {
   return "desktop";
 }
 
+export function matchesThisMobileDevice(device: SpotifyDevice, formFactor: DeviceFormFactor): boolean {
+  const t = (device.type || "").toLowerCase();
+  if (formFactor === "ios_phone" || formFactor === "android") return t === "smartphone";
+  if (formFactor === "ios_tablet") return t === "tablet";
+  return false;
+}
+
 export function formatDeviceLabel(device: SpotifyDevice, formFactor: DeviceFormFactor): string {
   const t = (device.type || "").toLowerCase();
   if (t === "smartphone" && (formFactor === "ios_phone" || formFactor === "android")) {
@@ -299,9 +306,7 @@ export function useMehfil() {
               (!isMobileOrTablet && activeDev?.name.includes("Mehfil Console"))
           );
           const isThisMobile = Boolean(
-            activeDev &&
-              ((formFactor === "ios_phone" && activeDev.type.toLowerCase() === "smartphone") ||
-                (formFactor === "ios_tablet" && activeDev.type.toLowerCase() === "tablet"))
+            activeDev && matchesThisMobileDevice(activeDev, formFactor)
           );
           if (
             activeDev &&
@@ -348,14 +353,21 @@ export function useMehfil() {
         volume: 0.85,
       });
 
-      player.addListener("ready", ({ device_id }) => {
+      player.addListener("ready", async ({ device_id }) => {
         const id = String(device_id || "");
         if (!id) return;
         setBrowserDeviceId(id);
-        api.selectDevice(id, "Mehfil Console (Browser)", true).then(() => {
-          refreshDevices();
-          refreshAll();
-        });
+        try {
+          const st = await api.getPlaybackState();
+          // Claim preference when idle or already targeting this browser deck; never steal active remote playback
+          if (!st?.is_playing || !st?.device_id || st.device_id === id) {
+            await api.selectDevice(id, "Mehfil Console (Browser)", false);
+          }
+        } catch {
+          // ignore initial probe
+        }
+        await refreshDevices();
+        await refreshAll();
       });
 
       player.addListener("not_ready", () => {
@@ -512,33 +524,43 @@ export function useMehfil() {
       }
       if (speakerWakeMode && !wakePollingRef.current) {
         wakePollingRef.current = true;
-        for (let i = 0; i < 15; i++) {
-          const res = await refreshDevices();
-          const list = res?.devices || [];
-          if (list.length > 0) {
-            const match =
-              list.find((d) => {
-                const t = d.type.toLowerCase();
-                return (formFactor === "ios_phone" || formFactor === "android") ? t === "smartphone" : t === "tablet";
-              }) || list[0];
-            await api.selectDevice(match.id, match.name, true);
-            setSpeakerWakeMode(false);
-            setActiveSheet((prev) => (prev === "speaker" ? null : prev));
-            const pendingFn = pendingWakeActionRef.current;
-            pendingWakeActionRef.current = null;
-            if (pendingFn) {
-              await pendingFn();
+        try {
+          for (let i = 0; i < 15; i++) {
+            const res = await refreshDevices();
+            const list = res?.devices || [];
+            const match = isMobileOrTablet
+              ? list.find((d) => matchesThisMobileDevice(d, formFactor)) ||
+                list.find((d) => !dismissedTakeoverIdRef.current || d.id !== dismissedTakeoverIdRef.current)
+              : list[0];
+            if (match) {
+              const label = formatDeviceLabel(match, formFactor);
+              const wantPlay = Boolean(playback?.is_playing);
+              await api.selectDevice(match.id, label, true, wantPlay);
+              setPreferredDeviceId(match.id);
+              setIsActiveController(true);
+              setSpeakerWakeMode(false);
+              setActiveSheet((prev) => (prev === "speaker" ? null : prev));
+              const pendingFn = pendingWakeActionRef.current;
+              pendingWakeActionRef.current = null;
+              if (pendingFn && !wantPlay) {
+                await pendingFn();
+              } else {
+                await new Promise((r) => setTimeout(r, 400));
+                await refreshAll();
+              }
+              pushDJDecision({ title: `Playing on ${label}`, subtitle: "Speaker connected" });
+              break;
             }
-            break;
+            await new Promise((r) => setTimeout(r, 1000));
           }
-          await new Promise((r) => setTimeout(r, 1000));
+        } finally {
+          wakePollingRef.current = false;
         }
-        wakePollingRef.current = false;
       }
     };
     document.addEventListener("visibilitychange", onVisibilityChange);
     return () => document.removeEventListener("visibilitychange", onVisibilityChange);
-  }, [formFactor, playback?.is_playing, refreshAll, refreshDevices, speakerWakeMode]);
+  }, [formFactor, isMobileOrTablet, playback?.is_playing, pushDJDecision, refreshAll, refreshDevices, speakerWakeMode]);
 
   const activateBrowserAudio = async () => {
     try {
@@ -993,34 +1015,111 @@ export function useMehfil() {
 
   const handleSelectDevice = async (device: SpotifyDevice) => {
     const label = formatDeviceLabel(device, formFactor);
-    await api.selectDevice(device.id, label, true);
+    const wantPlay = Boolean(playback?.is_playing);
+    if (!isMobileOrTablet) {
+      await activateBrowserAudio();
+    }
+    if (playback?.device_id && playback.device_id !== device.id) {
+      dismissedTakeoverIdRef.current = playback.device_id;
+    }
+    const res = await api.selectDevice(device.id, label, true, wantPlay);
+    if (res?.error) {
+      pushErrorToast(res.error);
+      return;
+    }
     setPreferredDeviceId(device.id);
+    setTakeoverDevice(null);
     setIsActiveController(true);
     setSpeakerWakeMode(false);
     setActiveSheet(null);
+    await new Promise((r) => setTimeout(r, wantPlay ? 350 : 0));
     await refreshAll();
     pushDJDecision({ title: `Playing on ${label}`, subtitle: "Speaker updated" });
   };
 
   const handleTakeOverParty = async () => {
-    const targetId = browserDeviceId || devices.find((d) => {
-      const t = d.type.toLowerCase();
-      return (formFactor === "ios_phone" && t === "smartphone") || (formFactor === "ios_tablet" && t === "tablet");
-    })?.id;
-    const targetName = browserDeviceId
-      ? "Mehfil Console (Browser)"
-      : formFactor === "ios_phone"
-      ? "This iPhone"
-      : formFactor === "ios_tablet"
-      ? "This iPad"
-      : "This device";
-    if (targetId) {
-      await api.selectDevice(targetId, targetName, true);
-      await api.play();
+    setBusy(true);
+    try {
+      const sourceDevId = takeoverDevice?.id || playback?.device_id || null;
+      const devRes = await refreshDevices();
+      const freshDevices = devRes?.devices || devices;
+      const wantPlay = Boolean(playback?.is_playing);
+
+      const localMobileDev = freshDevices.find(
+        (d) => (!sourceDevId || d.id !== sourceDevId) && matchesThisMobileDevice(d, formFactor)
+      );
+      const localDesktopDev = !isMobileOrTablet
+        ? freshDevices.find((d) => d.id === browserDeviceId) ||
+          freshDevices.find((d) => d.id !== sourceDevId && d.name.includes("Mehfil Console"))
+        : undefined;
+
+      const targetId = isMobileOrTablet
+        ? localMobileDev?.id
+        : browserDeviceId || localDesktopDev?.id;
+      const targetName = !isMobileOrTablet
+        ? "Mehfil Console (Browser)"
+        : localMobileDev
+        ? formatDeviceLabel(localMobileDev, formFactor)
+        : formFactor === "ios_phone"
+        ? "This iPhone"
+        : formFactor === "ios_tablet"
+        ? "This iPad"
+        : "This Phone";
+
+      if (sourceDevId) {
+        dismissedTakeoverIdRef.current = sourceDevId;
+      }
+      setTakeoverDevice(null);
+
+      if (!targetId) {
+        if (isMobileOrTablet) {
+          pendingWakeActionRef.current = async () => {
+            if (wantPlay) {
+              await api.play();
+            }
+            await refreshAll();
+          };
+          setSpeakerWakeMode(true);
+          setActiveSheet("speaker");
+          pushDJDecision({
+            title: "Wake Spotify on this device",
+            subtitle: "Tap Wake Spotify once to move playback here",
+          });
+          return;
+        }
+        setActiveSheet("speaker");
+        pushErrorToast("Open Spotify or pick a speaker from the list.");
+        return;
+      }
+
+      if (!isMobileOrTablet) {
+        await activateBrowserAudio();
+      }
+
+      const sel = await api.selectDevice(targetId, targetName, true, wantPlay);
+      if (sel?.error) {
+        if (isMobileOrTablet) {
+          pendingWakeActionRef.current = async () => {
+            await api.play();
+            await refreshAll();
+          };
+          setSpeakerWakeMode(true);
+          setActiveSheet("speaker");
+          return;
+        }
+        pushErrorToast(sel.error);
+        return;
+      }
+
+      setPreferredDeviceId(targetId);
+      setIsActiveController(true);
+
+      await new Promise((r) => setTimeout(r, 450));
+      await refreshAll();
+      pushDJDecision({ title: `Playing on ${targetName}`, subtitle: "Took over host control" });
+    } finally {
+      setBusy(false);
     }
-    setTakeoverDevice(null);
-    setIsActiveController(true);
-    await refreshAll();
   };
 
   const handleJustWatch = () => {

@@ -42,6 +42,7 @@ class DeviceSelectRequest(BaseModel):
     device_id: str
     device_name: str | None = None
     transfer: bool = True
+    play: bool = False
 
 
 def _get_or_create_session(db: Session) -> DJSession:
@@ -541,7 +542,14 @@ async def select_device(req: DeviceSelectRequest, db: Session = Depends(get_db))
     if req.transfer:
         token = await get_valid_access_token(db)
         if token:
-            await spotify_transfer_playback(token, req.device_id, play=False)
+            ok, err = await spotify_transfer_playback(token, req.device_id, play=req.play)
+            if not ok:
+                return {
+                    "status": "error",
+                    "device_id": req.device_id,
+                    "device_name": req.device_name,
+                    "error": err,
+                }
     return {"status": "selected", "device_id": req.device_id, "device_name": req.device_name}
 
 

@@ -161,8 +161,11 @@ export const api = {
   reorderQueue: (orderedIds: number[]) => req<QueueItem[]>("/dj/queue/reorder", { method: "POST", body: JSON.stringify({ ordered_item_ids: orderedIds }) }),
 
   getDevices: () => req<{ devices: SpotifyDevice[]; preferred_device_id: string | null }>("/playback/devices"),
-  selectDevice: (deviceId: string, deviceName?: string, transfer = true) =>
-    req("/playback/device", { method: "POST", body: JSON.stringify({ device_id: deviceId, device_name: deviceName, transfer }) }),
+  selectDevice: (deviceId: string, deviceName?: string, transfer = true, play = false) =>
+    req<{ status: string; device_id?: string; device_name?: string; error?: string }>("/playback/device", {
+      method: "POST",
+      body: JSON.stringify({ device_id: deviceId, device_name: deviceName, transfer, play }),
+    }),
   getPlaybackState: () => req<PlaybackState>("/playback/state"),
   play: (trackId?: number, fade = false) =>
     req<PlayResult>(`/playback/play${trackId ? `?track_id=${trackId}&fade=${fade}` : `?fade=${fade}`}`, { method: "POST" }),

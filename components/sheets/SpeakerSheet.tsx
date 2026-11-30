@@ -102,6 +102,16 @@ export function SpeakerSheet({ ctrl }: { ctrl: MehfilController }) {
                 >
                   {isMobileOrTablet ? "Wake Spotify" : "Open Spotify App"}
                 </motion.button>
+                {allDevices.length > 0 && (
+                  <motion.button
+                    type="button"
+                    whileTap={{ scale: 0.96 }}
+                    onClick={() => setSpeakerWakeMode(false)}
+                    className="h-[46px] rounded-full bg-white/10 hover:bg-white/15 text-ink font-semibold text-[14px]"
+                  >
+                    Choose another active speaker ({allDevices.length})
+                  </motion.button>
+                )}
                 <motion.button
                   type="button"
                   whileTap={{ scale: 0.96 }}

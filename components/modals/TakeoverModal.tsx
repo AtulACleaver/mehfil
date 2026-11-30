@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import { MehfilController } from "@/app/hooks/useMehfil";
 
 export function TakeoverModal({ ctrl }: { ctrl: MehfilController }) {
-  const { takeoverDevice, handleTakeOverParty, handleJustWatch } = ctrl;
+  const { takeoverDevice, busy, handleTakeOverParty, handleJustWatch } = ctrl;
   if (!takeoverDevice) return null;
 
   return (
@@ -24,17 +24,19 @@ export function TakeoverModal({ ctrl }: { ctrl: MehfilController }) {
         <div className="grid grid-cols-2 gap-[8px] pt-2">
           <motion.button
             whileTap={{ scale: 0.96 }}
+            disabled={busy}
             onClick={handleJustWatch}
-            className="h-[46px] rounded-full bg-control text-ink text-[15px] font-semibold"
+            className="h-[46px] rounded-full bg-control text-ink text-[15px] font-semibold disabled:opacity-50"
           >
             Just watch
           </motion.button>
           <motion.button
             whileTap={{ scale: 0.96 }}
+            disabled={busy}
             onClick={handleTakeOverParty}
-            className="h-[46px] rounded-full bg-accent text-on-accent text-[15px] font-bold"
+            className="h-[46px] rounded-full bg-accent text-on-accent text-[15px] font-bold disabled:opacity-70"
           >
-            Take over
+            {busy ? "Moving…" : "Take over"}
           </motion.button>
         </div>
       </motion.div>

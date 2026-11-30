@@ -243,4 +243,38 @@ def test_spotify_redirect_uri_consistent_across_login_and_callback(monkeypatch):
     assert preview_cb == preview_login
 
 
+def test_select_device_transfers_with_play_flag_and_reports_errors(client, monkeypatch):
+    from app.api import routes as routes_mod
+
+    captured: list[tuple[str, bool]] = []
+
+    async def fake_token(db):
+        return "tok-test"
+
+    async def fake_transfer(token: str, device_id: str, play: bool = False):
+        captured.append((device_id, play))
+        if device_id == "missing-dev":
+            return False, "Device not found"
+        return True, "ok"
+
+    monkeypatch.setattr(routes_mod, "get_valid_access_token", fake_token)
+    monkeypatch.setattr(routes_mod, "spotify_transfer_playback", fake_transfer)
+
+    res_ok = client.post(
+        "/api/playback/device",
+        json={"device_id": "iphone-123", "device_name": "This iPhone", "transfer": True, "play": True},
+    )
+    assert res_ok.status_code == 200
+    assert res_ok.json()["status"] == "selected"
+    assert captured[-1] == ("iphone-123", True)
+
+    res_err = client.post(
+        "/api/playback/device",
+        json={"device_id": "missing-dev", "device_name": "Missing", "transfer": True, "play": True},
+    )
+    assert res_err.status_code == 200
+    assert res_err.json()["status"] == "error"
+    assert res_err.json()["error"] == "Device not found"
+
+
 
