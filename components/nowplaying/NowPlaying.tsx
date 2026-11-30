@@ -115,14 +115,14 @@ export function NowPlaying({
 
     return (
       <div
-        className="h-full w-full grid grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_360px] grid-rows-[1fr_auto] gap-[20px] xl:gap-[28px] px-[26px] xl:px-[34px] pt-[24px] xl:pt-[34px] pb-[20px] xl:pb-[28px] overflow-hidden"
+        className="h-full w-full grid grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_360px] grid-rows-[minmax(0,1fr)_auto] gap-[20px] xl:gap-[28px] px-[26px] xl:px-[34px] pt-[24px] xl:pt-[34px] pb-[20px] xl:pb-[28px] overflow-hidden"
         style={{
-          background: `radial-gradient(90% 70% at 25% 0%, ${glowColor} 0%, var(--color-app) 70%)`,
+          background: `radial-gradient(85% 70% at 38% 0%, ${glowColor} 0%, var(--color-app) 70%)`,
         }}
       >
-        {/* Left: Art, Title, Scrubber, Transport, Volume */}
-        <div className="flex flex-col min-w-0 min-h-0 scroll-y pr-1">
-          <div className="my-auto flex flex-col gap-[18px] xl:gap-[22px] py-[8px]">
+        {/* Left: Centered Player Column (Art, Title, Scrubber, Transport, Volume) */}
+        <div className="flex flex-col items-center min-w-0 min-h-0 scroll-y px-2">
+          <div className="m-auto w-[clamp(260px,36dvh,380px)] max-w-full flex flex-col gap-[16px] xl:gap-[20px] py-[8px]">
             <motion.div
               drag="x"
               dragConstraints={{ left: 0, right: 0 }}
@@ -131,7 +131,7 @@ export function NowPlaying({
                 if (info.offset.x < -100 || info.velocity.x < -500) handleNext();
                 else if (info.offset.x > 100 || info.velocity.x > 500) handlePrev();
               }}
-              className="w-[min(340px,36dvh)] xl:w-[min(380px,40dvh)] h-[min(340px,36dvh)] xl:h-[min(380px,40dvh)] rounded-[20px] overflow-hidden cursor-grab active:cursor-grabbing shrink-0"
+              className="w-full aspect-square rounded-[20px] overflow-hidden cursor-grab active:cursor-grabbing shrink-0"
               style={{ boxShadow: "0 30px 60px rgb(0 0 0 / 0.45)" }}
             >
               <AlbumArt
@@ -142,9 +142,9 @@ export function NowPlaying({
               />
             </motion.div>
 
-            <div className="max-w-[380px] flex items-center justify-between gap-3">
+            <div className="w-full flex items-center justify-between gap-3">
               <div className="min-w-0 flex-1">
-                <h2 className="font-display text-[34px] xl:text-[44px] leading-tight text-ink truncate">
+                <h2 className="font-display text-[32px] xl:text-[42px] leading-tight text-ink truncate">
                   {track ? track.name : "Ready for tonight"}
                 </h2>
                 <p className="text-[16px] xl:text-[18px] text-ink-3 truncate mt-[4px]">
@@ -168,7 +168,7 @@ export function NowPlaying({
             </div>
 
             {!track && (
-              <div className="flex flex-wrap items-center gap-[10px]">
+              <div className="w-full flex flex-wrap items-center gap-[10px]">
                 {startPlaylist && (
                   <motion.button
                     whileTap={{ scale: 0.96 }}
@@ -202,7 +202,7 @@ export function NowPlaying({
               </div>
             )}
 
-            <div className="max-w-[380px] flex flex-col gap-[6px]">
+            <div className="w-full flex flex-col gap-[6px]">
               <div
                 onClick={onScrubClick}
                 className="h-[24px] flex items-center cursor-pointer"
@@ -220,7 +220,7 @@ export function NowPlaying({
               </div>
             </div>
 
-            <div className="max-w-[380px] flex items-center gap-[36px] xl:gap-[44px] pl-[28px] xl:pl-[40px]">
+            <div className="w-full flex items-center justify-center gap-[32px] xl:gap-[44px]">
               <motion.button
                 whileTap={{ scale: 0.96 }}
                 onClick={handlePrev}
@@ -252,7 +252,7 @@ export function NowPlaying({
             </div>
 
             {deviceSupportsVolume && (
-              <div className="max-w-[380px] flex items-center gap-[10px] text-ink-3">
+              <div className="w-full flex items-center gap-[10px] text-ink-3">
                 <Volume2 className="w-[18px] h-[18px] shrink-0" />
                 <input
                   type="range"
