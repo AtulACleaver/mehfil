@@ -293,4 +293,66 @@ def test_upnext_fills_all_songs_matching_selected_mood(client):
     assert all(item["track"]["analysis"]["energy"] >= 6 for item in party_queue)
 
 
+def test_refresh_all_playlists_syncs_spotify_tracks(client, monkeypatch):
+    from app.api import routes as routes_mod
+
+    async def fake_token(db):
+        return "tok-refresh"
+
+    remote_tracks = [
+        {
+            "spotify_id": "tr_1",
+            "uri": "spotify:track:tr_1",
+            "name": "Song One",
+            "artists": ["Artist A"],
+            "album_name": "Album A",
+            "album_art_url": None,
+            "duration_ms": 210000,
+            "release_year": 1995,
+            "popularity": 80,
+            "isrc": None,
+        }
+    ]
+
+    async def fake_fetch_details(token: str, spotify_id: str):
+        return (
+            {"spotify_id": spotify_id, "name": "My Party List", "description": "", "image_url": None},
+            list(remote_tracks),
+        )
+
+    async def fake_fetch_user_pls(token: str):
+        return [{"spotify_id": "sp_pl_1", "name": "My Party List", "track_count": len(remote_tracks), "image_url": None}]
+
+    monkeypatch.setattr(routes_mod, "get_valid_access_token", fake_token)
+    monkeypatch.setattr(routes_mod, "fetch_playlist_details_and_tracks", fake_fetch_details)
+    monkeypatch.setattr(routes_mod, "fetch_user_playlists", fake_fetch_user_pls)
+
+    imp = client.post("/api/playlists/spotify/sp_pl_1/import")
+    assert imp.status_code == 200
+    assert imp.json()["track_count"] == 1
+
+    # Add a second track on Spotify and refresh all playlists
+    remote_tracks.append(
+        {
+            "spotify_id": "tr_2",
+            "uri": "spotify:track:tr_2",
+            "name": "Song Two",
+            "artists": ["Artist B"],
+            "album_name": "Album B",
+            "album_art_url": None,
+            "duration_ms": 220000,
+            "release_year": 2004,
+            "popularity": 85,
+            "isrc": None,
+        }
+    )
+
+    ref = client.post("/api/playlists/refresh")
+    assert ref.status_code == 200
+    body = ref.json()
+    assert body["synced_count"] == 1
+    assert body["playlists"][0]["track_count"] == 2
+    assert len(body["remote_playlists"]) == 1
+
+
 

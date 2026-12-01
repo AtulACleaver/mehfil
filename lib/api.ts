@@ -146,6 +146,12 @@ export const api = {
   listRemoteSpotifyPlaylists: () =>
     req<Array<{ spotify_id: string; name: string; track_count: number; image_url?: string | null }>>("/playlists/spotify/remote"),
   importSpotifyPlaylist: (spotifyId: string) => req<Playlist>(`/playlists/spotify/${spotifyId}/import`, { method: "POST" }),
+  refreshAllPlaylists: () =>
+    req<{
+      synced_count: number;
+      playlists: Playlist[];
+      remote_playlists: Array<{ spotify_id: string; name: string; track_count: number; image_url?: string | null }>;
+    }>("/playlists/refresh", { method: "POST" }),
   reanalyzePlaylist: (playlistId: number) => req<{ updated: number; llm_analyzed: number }>(`/playlists/${playlistId}/reanalyze`, { method: "POST" }),
   selectPlaylist: (id: number) => req<DJSession>(`/playlists/${id}/select`, { method: "POST" }),
   getPlaylistTracks: (id: number) => req<Track[]>(`/playlists/${id}/tracks`),

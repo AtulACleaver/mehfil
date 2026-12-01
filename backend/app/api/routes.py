@@ -254,13 +254,14 @@ async def list_remote_spotify_playlists(db: Session = Depends(get_db)):
     return await fetch_user_playlists(token)
 
 
-@router.post("/playlists/spotify/{spotify_id}/import", response_model=PlaylistOut)
-async def import_spotify_playlist(spotify_id: str, db: Session = Depends(get_db)):
-    token = await get_valid_access_token(db)
-    if not token:
-        raise HTTPException(status_code=401, detail="Not connected to Spotify")
-
-    # 1. Perform all network calls BEFORE opening a SQLite write transaction
+async def _sync_spotify_playlist(
+    db: Session,
+    token: str,
+    spotify_id: str,
+    activate: bool = True,
+) -> PlaylistOut:
+    """Fetch remote Spotify metadata/tracks, analyze new tracks, and sync local DB."""
+    # 1. Perform all network calls BEFORE opening a DB write transaction
     meta, remote_tracks = await fetch_playlist_details_and_tracks(token, spotify_id)
 
     pl = db.query(Playlist).filter(Playlist.spotify_id == spotify_id).first()
@@ -301,11 +302,14 @@ async def import_spotify_playlist(spotify_id: str, db: Session = Depends(get_db)
         db.add(TrackAnalysis(track_id=tr.id, **analysis_by_sid[rt["spotify_id"]]))
 
     session = _get_or_create_session(db)
-    if session.active_playlist_id != pl.id:
-        session.current_track_id = None
-    session.active_playlist_id = pl.id
+    if activate:
+        if session.active_playlist_id != pl.id:
+            session.current_track_id = None
+        session.active_playlist_id = pl.id
     db.commit()
-    rebuild_queue(db, session)
+
+    if activate or session.active_playlist_id == pl.id:
+        rebuild_queue(db, session)
 
     count = db.query(Track).filter(Track.playlist_id == pl.id).count()
     return PlaylistOut(
@@ -318,6 +322,39 @@ async def import_spotify_playlist(spotify_id: str, db: Session = Depends(get_db)
         last_synced_at=pl.last_synced_at,
         track_count=count,
     )
+
+
+@router.post("/playlists/spotify/{spotify_id}/import", response_model=PlaylistOut)
+async def import_spotify_playlist(spotify_id: str, db: Session = Depends(get_db)):
+    token = await get_valid_access_token(db)
+    if not token:
+        raise HTTPException(status_code=401, detail="Not connected to Spotify")
+    return await _sync_spotify_playlist(db, token, spotify_id, activate=True)
+
+
+@router.post("/playlists/refresh")
+async def refresh_all_playlists(db: Session = Depends(get_db)):
+    """Re-sync all imported Spotify playlists and refresh available remote Spotify playlists."""
+    token = await get_valid_access_token(db)
+    if not token:
+        return {"synced_count": 0, "playlists": [], "remote_playlists": []}
+
+    remote_playlists = await fetch_user_playlists(token)
+    imported_spotify = (
+        db.query(Playlist)
+        .filter(Playlist.source == "spotify", Playlist.spotify_id.isnot(None))
+        .all()
+    )
+    synced: list[PlaylistOut] = []
+    for pl in imported_spotify:
+        if pl.spotify_id:
+            synced.append(await _sync_spotify_playlist(db, token, pl.spotify_id, activate=False))
+
+    return {
+        "synced_count": len(synced),
+        "playlists": synced,
+        "remote_playlists": remote_playlists,
+    }
 
 
 @router.post("/playlists/{playlist_id}/reanalyze")

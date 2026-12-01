@@ -1013,6 +1013,32 @@ export function useMehfil() {
     }
   };
 
+  const handleRefreshPlaylists = async () => {
+    setBusy(true);
+    try {
+      let syncedCount = 0;
+      if (caps?.spotify_connected) {
+        const res = await api.refreshAllPlaylists();
+        syncedCount = res.synced_count;
+        setRemotePlaylists(res.remote_playlists || []);
+        await Promise.all((res.playlists || []).map((pl) => fetchTracksForPlaylist(pl.id)));
+      }
+      await refreshAll();
+      pushDJDecision({
+        title: "Playlists refreshed",
+        subtitle: caps?.spotify_connected
+          ? syncedCount > 0
+            ? `Synced ${syncedCount} Spotify ${syncedCount === 1 ? "playlist" : "playlists"}`
+            : "Spotify playlists updated"
+          : "Library refreshed",
+      });
+    } catch (e) {
+      pushErrorToast(e instanceof Error ? e.message : "Unable to refresh playlists");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const handleSelectDevice = async (device: SpotifyDevice) => {
     const label = formatDeviceLabel(device, formFactor);
     const wantPlay = Boolean(playback?.is_playing);
@@ -1236,6 +1262,7 @@ export function useMehfil() {
     handleConnectSpotify,
     handleLogoutSpotify,
     handleImportSpotify,
+    handleRefreshPlaylists,
     handleSelectDevice,
     handleTakeOverParty,
     handleJustWatch,

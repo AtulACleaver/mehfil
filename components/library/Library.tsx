@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "motion/react";
-import { ChevronLeft, MoreHorizontal, Play, Sparkles } from "lucide-react";
+import { ChevronLeft, MoreHorizontal, Play, RefreshCw, Sparkles } from "lucide-react";
 import { MehfilController } from "@/app/hooks/useMehfil";
 import { Playlist, Track } from "@/lib/api";
 import { AlbumArt } from "@/components/common/AlbumArt";
@@ -21,6 +21,7 @@ export function Library({ ctrl }: { ctrl: MehfilController }) {
     handleLoadDemo,
     handleConnectSpotify,
     handleImportSpotify,
+    handleRefreshPlaylists,
     handlePlayTrack,
     fetchTracksForPlaylist,
   } = ctrl;
@@ -96,6 +97,16 @@ export function Library({ ctrl }: { ctrl: MehfilController }) {
         <h1 className="font-display text-[40px] leading-none text-ink tracking-[-0.01em]">
           Library
         </h1>
+        <motion.button
+          whileTap={{ scale: 0.96 }}
+          disabled={busy}
+          onClick={handleRefreshPlaylists}
+          aria-label="Refresh all playlists"
+          className="min-h-[44px] px-[14px] rounded-full bg-control hover:bg-white/10 text-ink text-[14px] font-semibold flex items-center gap-[7px] disabled:opacity-60"
+        >
+          <RefreshCw className={`w-[15px] h-[15px] ${busy ? "animate-spin" : ""}`} strokeWidth={2} />
+          Refresh
+        </motion.button>
       </div>
 
       <div className="flex-1 scroll-y px-[20px] lg:px-[34px] pb-[180px] lg:pb-[40px] space-y-[24px]">
